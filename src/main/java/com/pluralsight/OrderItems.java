@@ -2,7 +2,7 @@ package com.pluralsight;
 
 import java.math.BigDecimal;
 
-public abstract class OrderItems {
+public abstract class OrderItems extends Order{
     private BigDecimal price;
     private Size size;
     private String name;

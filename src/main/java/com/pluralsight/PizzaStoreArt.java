@@ -1,21 +1,16 @@
 package com.pluralsight;
 
 public class PizzaStoreArt {
-
-    public static void displayHomeScreen() {
-        homeScreenShopLogo();
-        homeScreenUserOptions();
-    }
-
+    //region Homescreen Art Methods
     public static void homeScreenShopLogo() {
-        String menu = """                                            
+        String logo = """                                            
                               ┓
                 ┏ ┏┓ ┓┏     ┏ ┣┓ ┏┓ ┏┓ ┏ ┏┓
                 ┛ ┗┻ ┗┫     ┗ ┛┗ ┗  ┗  ┛ ┗
                       ┛
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 """;
-        System.out.print(menu);
+        System.out.print(logo);
     }
 
     public static void homeScreenUserOptions() {
@@ -27,4 +22,30 @@ public class PizzaStoreArt {
                 """;
         System.out.print(options);
     }
+
+    //endregion
+    //region Order Art Methods
+    public static void orderScreenHeader() {
+        String header = """
+                       ┓
+                ┏┓ ┏┓ ┏┫ ┏┓ ┏┓     ┏┳┓ ┏┓ ┏┓ ┓┏
+                ┗┛ ┛  ┗┻ ┗  ┛      ┛┗┗ ┗  ┛┗ ┗┻
+                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                """;
+        System.out.print(header);
+    }
+
+    public static void orderMenuOptions() {
+        String options = """ 
+                What Can I Get For You? :)
+                
+                1) Add Pizza
+                2) Add Drink
+                3) Add Garlic Knots
+                4) Checkout
+                0) Cancel Order
+                """;
+        System.out.print(options);
+    }
+    //endregion
 }

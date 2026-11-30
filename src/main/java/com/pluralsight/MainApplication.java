@@ -7,9 +7,13 @@ public class MainApplication {
 
     public static void main(String[] args) {
         while (true) {
-            PizzaStoreArt.displayHomeScreen();
+            displayHomeScreen();
             promptUserChoice();
         }
+    }
+    public static void displayHomeScreen() {
+        PizzaStoreArt.homeScreenShopLogo();
+        PizzaStoreArt.homeScreenUserOptions();
     }
 
     public static void promptUserChoice() {
@@ -19,7 +23,7 @@ public class MainApplication {
         try {
             int choice = Integer.parseInt(input);
             switch (choice) {
-                case 1 -> System.out.println("Creating New Order");
+                case 1 -> Order.displayOrderScreen();
                 case 0 -> exitWithMessage();
                 default -> System.out.println("Enter a Valid Choice ( 1 or 0 )");
             }
@@ -31,9 +35,9 @@ public class MainApplication {
 
     private static void exitWithMessage() {
         System.out.println("""
-                           Thanks for stopping by! :)
-                           Exiting...
-                           """);
+                Thanks for stopping by! :)
+                Exiting...
+                """);
         System.exit(0);
     }
 }
