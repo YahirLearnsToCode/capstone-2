@@ -6,14 +6,15 @@ public class MainApplication {
     public static final Scanner userInput = new Scanner(System.in);
 
     public static void main(String[] args) {
+        displayHomeScreen();
+    }
+
+    public static void displayHomeScreen() {
         while (true) {
-            displayHomeScreen();
+            PizzaStoreArt.homeScreenShopLogo();
+            PizzaStoreArt.homeScreenUserOptions();
             promptUserChoice();
         }
-    }
-    public static void displayHomeScreen() {
-        PizzaStoreArt.homeScreenShopLogo();
-        PizzaStoreArt.homeScreenUserOptions();
     }
 
     public static void promptUserChoice() {
