@@ -1,9 +1,39 @@
 package com.pluralsight;
 
+import java.util.Scanner;
+
 public class MainApplication {
+    public static final Scanner userInput = new Scanner(System.in);
 
     public static void main(String[] args) {
-
+        while (true) {
+            PizzaStoreArt.displayHomeScreen();
+            promptUserChoice();
+        }
     }
 
+    public static void promptUserChoice() {
+        System.out.print("Your Choice: ");
+        String input = userInput.nextLine().trim();
+
+        try {
+            int choice = Integer.parseInt(input);
+            switch (choice) {
+                case 1 -> System.out.println("Creating New Order");
+                case 0 -> exitWithMessage();
+                default -> System.out.println("Enter a Valid Choice ( 1 or 0 )");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+        }
+    }
+
+    private static void exitWithMessage() {
+        System.out.println("""
+                           Thanks for stopping by! :)
+                           Exiting...
+                           """);
+        System.exit(0);
+    }
 }
