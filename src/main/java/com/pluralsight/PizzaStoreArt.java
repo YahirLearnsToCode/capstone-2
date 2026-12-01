@@ -47,6 +47,7 @@ public class PizzaStoreArt {
                 """;
         System.out.print(options);
     }
+
     //region Methods used for adding pizza to order and its prompts to user
     public static void addPizzaItemHeader() {
         String header = """
@@ -58,6 +59,19 @@ public class PizzaStoreArt {
                 """;
         System.out.println(header);
     }
+
+    public static void promptCrustType() {
+        String prompt = """
+                What Crust Would You Like?
+                
+                1) Thin Crust
+                2) Regular Crust
+                3) Thick Crust
+                4) Cauliflower Crust
+                """;
+        System.out.println(prompt);
+    }
+
 
     //endregion ##### End of Pizza region ####
 

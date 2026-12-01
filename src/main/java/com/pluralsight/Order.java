@@ -36,6 +36,14 @@ public class Order {
         return true;
     }
 
+    public static void addPizzaItem() {
+        PizzaStoreArt.addPizzaItemHeader();
+        System.out.println("It's Pizza Time !");
+        System.out.println("What Type of Crust Would You Like?");
+        PizzaStoreArt.promptCrustType(); // TODO: Add Stuffed Crust Option
+
+    }
+
     public static boolean cancelOrder() {
         if (cancelOrderConfirmation()) {
             orderItems.clear();
