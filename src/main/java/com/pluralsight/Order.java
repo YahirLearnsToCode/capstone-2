@@ -44,7 +44,7 @@ public class Order {
 
         System.out.println("Would You Like Any Meat Toppings?");
         PizzaStoreArt.promptMeatChoice();
-        System.out.println("Would You Like Extra Meat? +"); //TODO: While Loop For Extra
+        System.out.println("Would You Like Any Extra Toppings? +"); //TODO: While Loop For Extra
         PizzaStoreArt.promptMeatChoice();
 
         System.out.println("Choose Your Cheese Type");
@@ -52,6 +52,10 @@ public class Order {
         System.out.println("Would You Like Extra Cheese? +"); //TODO: While Loop For Extra
         PizzaStoreArt.promptCheeseChoice();
 
+        System.out.println("Choose Your Regular Toppings");
+        PizzaStoreArt.promptRegularToppingChoice();
+        System.out.println("Would You Like Any Extra Toppings? +"); //TODO: While Loop For Extra
+        PizzaStoreArt.promptRegularToppingChoice();
     }
 
     public static boolean cancelOrder() {

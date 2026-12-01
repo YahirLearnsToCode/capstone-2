@@ -97,6 +97,21 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
+    public static void promptRegularToppingChoice() {
+        String prompt = """
+                1) Onions
+                2) Mushrooms
+                3) Bell Peppers
+                4) Olives
+                5) Tomatoes
+                6) Spinach
+                7) Basil
+                8) Pineapple
+                9) Anchovies
+                0) No Thank You, Skip...
+                """;
+        System.out.println(prompt);
+    }
 
     //endregion ##### End of Pizza region ####
 
