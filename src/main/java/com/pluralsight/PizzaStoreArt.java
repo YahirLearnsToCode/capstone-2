@@ -113,6 +113,19 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
+    public static void promptSauceChoice() {
+        String prompt = """
+                1) Marinara
+                2) Alfredo
+                3) Pesto
+                4) BBQ
+                5) Buffalo
+                6) Olive Oil
+                0) No Thank You, Skip...
+                """;
+        System.out.println(prompt);
+    }
+
     //endregion ##### End of Pizza region ####
 
     //endregion
