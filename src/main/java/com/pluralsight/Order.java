@@ -42,6 +42,11 @@ public class Order {
         System.out.println("What Type of Crust Would You Like?");
         PizzaStoreArt.promptCrustType(); // TODO: Add Stuffed Crust Option
 
+        System.out.println("Would You Like Any Meat Toppings?");
+        PizzaStoreArt.promptMeatChoice();
+        System.out.println("Would You Like Extra Meat? +"); //TODO: While Loop For Extra
+        PizzaStoreArt.promptMeatChoice();
+
     }
 
     public static boolean cancelOrder() {

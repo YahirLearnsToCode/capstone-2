@@ -72,6 +72,19 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
+    public static void promptMeatChoice() {
+        String prompt = """
+                1) Pepperoni
+                2) Sausage
+                3) Ham
+                4) Bacon
+                5) Chicken
+                6) Meatball
+                0) No Thank You, Skip...
+                """;
+        System.out.println(prompt);
+    }
+
 
     //endregion ##### End of Pizza region ####
 
