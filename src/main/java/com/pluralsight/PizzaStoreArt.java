@@ -85,6 +85,18 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
+    public static void promptCheeseChoice() {
+        String prompt = """
+                1) Mozzarella
+                2) Parmesan
+                3) Ricotta
+                4) Goat Cheese
+                5) Feta
+                0) No Thank You, Skip...
+                """;
+        System.out.println(prompt);
+    }
+
 
     //endregion ##### End of Pizza region ####
 
