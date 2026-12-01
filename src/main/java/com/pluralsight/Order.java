@@ -22,7 +22,7 @@ public class Order {
         try {
             int choice = Integer.parseInt(input);
             switch (choice) {
-                case 1 -> Order.displayOrderScreen();
+                case 1 -> addPizzaItem();
                 case 2 -> Order.displayOrderScreen();
                 case 3 -> Order.displayOrderScreen();
                 case 4 -> Order.displayOrderScreen();
@@ -45,7 +45,6 @@ public class Order {
         System.out.println("No Changes Made. Returning to Order Screen... ");
         return true;
     }
-
 
     public static boolean cancelOrderConfirmation() {
         while (true) {

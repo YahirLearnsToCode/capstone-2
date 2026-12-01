@@ -47,5 +47,19 @@ public class PizzaStoreArt {
                 """;
         System.out.print(options);
     }
+    //region Methods used for adding pizza to order and its prompts to user
+    public static void addPizzaItemHeader() {
+        String header = """
+                                   •
+                ┓┏ ┏┓ ┓┏ ┏┓     ┏┓ ┓ ┓ ┓ ┏┓
+                ┗┫ ┗┛ ┗┻ ┛      ┣┛ ┗ ┗ ┗ ┗┻
+                 ┛              ┛
+                ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                """;
+        System.out.println(header);
+    }
+
+    //endregion ##### End of Pizza region ####
+
     //endregion
 }
