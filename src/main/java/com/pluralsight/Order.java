@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Order {
-    private static final ArrayList<OrderItem> orderItems = new ArrayList();
+    private static final ArrayList<OrderItem> orderItems = new ArrayList<>();
 
     public static void displayOrderScreen() {
         boolean ordering = true;
@@ -26,7 +26,9 @@ public class Order {
                 case 2 -> Order.displayOrderScreen();
                 case 3 -> Order.displayOrderScreen();
                 case 4 -> Order.displayOrderScreen();
-                case 0 -> cancelOrder();
+                case 0 -> {
+                    return cancelOrder();
+                }
                 default -> System.out.println("Enter a Valid Choice");
             }
 
@@ -56,7 +58,7 @@ public class Order {
         OrderItem pizzaItem = new Pizza("Pizza", pizzaSize, crustType, hasStuffedCrust);
 
         //Prompting user if they want any meat options
-        boolean hasMeat = promptMeatTopping();
+        pizzaItem = promptMeatTopping(pizzaItem);
 
 //            PizzaStoreArt.promptMeatChoice();
 //            System.out.println("Would You Like Any Extra Toppings? +"); //TODO: While Loop For Extra
@@ -156,39 +158,51 @@ public class Order {
     }
 
     //Prompting user for meat toppings
-    public static boolean promptMeatTopping() {
+    public static Pizza promptMeatTopping(OrderItem pizzaOrderItem) {
         while (true) {
+            Pizza pizza = (Pizza) pizzaOrderItem; //making a Type Pizza object to modify
+
             System.out.println("Would You Like Any Meat Toppings?");
             PizzaStoreArt.meatToppingOptions();
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
-//            try {
-//                int choice = Integer.parseInt(input);
-//                switch (choice) {
-//                    case 1 -> {
-//                        Pizza.addMeatToPizza();
-//                    }
-//                    case 2 -> {
-//                        return CrustType.REGULAR;
-//                    }
-//                    case 3 -> {
-//                        return CrustType.THICK;
-//                    }
-//                    case 4 -> {
-//                        return CrustType.CAULIFLOWER;
-//                    }
-//                    case 5 -> {
-//                        return CrustType.THIN;
-//                    }
-//                    case 6 -> {
-//                        return CrustType.REGULAR;
-//                    }
-//                    default -> System.out.println("Enter a Valid Choice");
-//                }
-//            } catch (NumberFormatException e) {
-//                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
-//            }
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> {
+                        pizza.addPizzaTopping(ToppingName.PEPPERONI);
+                        return pizza;
+                    }
+                    case 2 -> {
+                        pizza.addPizzaTopping(ToppingName.SAUSAGE);
+                        return pizza;
+                    }
+                    case 3 -> {
+                        pizza.addPizzaTopping(ToppingName.HAM);
+                        return pizza;
+                    }
+                    case 4 -> {
+                        pizza.addPizzaTopping(ToppingName.BACON);
+                        return pizza;
+                    }
+                    case 5 -> {
+                        pizza.addPizzaTopping(ToppingName.CHICKEN);
+                        return pizza;
+                    }
+                    case 6 -> {
+                        pizza.addPizzaTopping(ToppingName.MEATBALL);
+                        return pizza;
+                    }
+                    case 0 -> {
+                        System.out.println("No Meat Added. Moving On..");
+                        return pizza;
+                    }
+                    default -> System.out.println("Enter a Valid Choice");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+            }
         }
     }
 
