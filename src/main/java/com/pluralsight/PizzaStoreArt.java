@@ -24,6 +24,7 @@ public class PizzaStoreArt {
     }
 
     //endregion
+
     //region Order Art Methods
     public static void orderScreenHeader() {
         String header = """
@@ -60,10 +61,17 @@ public class PizzaStoreArt {
         System.out.println(header);
     }
 
-    public static void promptCrustType() {
+    public static void pizzaSizeOptions() {
         String prompt = """
-                What Crust Would You Like?
-                
+                1) Small
+                2) Medium
+                3) Large
+                """;
+        System.out.println(prompt);
+    }
+
+    public static void crustTypeOptions() {
+        String prompt = """
                 1) Thin Crust
                 2) Regular Crust
                 3) Thick Crust
