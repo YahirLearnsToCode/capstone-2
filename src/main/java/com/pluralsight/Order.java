@@ -48,16 +48,16 @@ public class Order {
         */
 
         // Prompting user for size
-        Size pizzaSize = promptPizzaSize(); //Returns users Size choice
+        Size pizzaSize = promptPizzaSize();
 
-        // Prompting user for crust type and creating a pizza with their size and crust
-        CrustType crustType = promptCrustType(); //Returns users CrustType choice
+        // Prompting user for crust type
+        CrustType crustType = promptCrustType();
 
-        //Prompting user for stuffed crust option
-//        boolean hasStuffedCrust = promptStuffedCrust();
-//        OrderItem pizzaItem = new Pizza("Pizza", pizzaSize, crustType, hasStuffedCrust);
+        //Prompting user for stuffed crust option and creating a pizza with their size, crust type, and stuffed crust choice
+        boolean hasStuffedCrust = promptStuffedCrust();
+        OrderItem pizzaItem = new Pizza("Pizza", pizzaSize, crustType, hasStuffedCrust);
 
-
+        //Prompting user if they want any meat options
 
 
 //            System.out.println("Would You Like Any Meat Toppings?");
@@ -81,8 +81,8 @@ public class Order {
             System.out.println("What Size Pizza Would You like to Order?");
             PizzaStoreArt.pizzaSizeOptions();
             System.out.print("Your Choice: ");
-
             String input = MainApplication.userInput.nextLine().trim();
+
             try {
                 int choice = Integer.parseInt(input);
                 switch (choice) {
@@ -103,8 +103,13 @@ public class Order {
         }
     }
 
-
+    public static CrustType promptCrustType() {
+        while (true) {
+            System.out.println("Which Pizza Crust Would You Like?");
+            PizzaStoreArt.crustTypeOptions(); // TODO: Add Stuffed Crust Option
+            System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
+
             try {
                 int choice = Integer.parseInt(input);
                 switch (choice) {
@@ -124,6 +129,28 @@ public class Order {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+            }
+        }
+    }
+
+    public static boolean promptStuffedCrust() {
+        while (true) {
+            System.out.println("Would You Like Stuffed Crust? Y/N");
+            String input = MainApplication.userInput.nextLine().trim();
+
+            if (input.isEmpty()) {
+                System.out.println("Choice Cannot Be Blank");
+                continue;
+            }
+
+            switch (input.toUpperCase()) {
+                case "Y" -> {
+                    return true;
+                }
+                case "N" -> {
+                    return false;
+                }
+                default -> System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
             }
         }
     }
