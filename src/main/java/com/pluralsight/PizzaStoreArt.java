@@ -58,11 +58,12 @@ public class PizzaStoreArt {
                  ┛              ┛
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 """;
-        System.out.println(header);
+        System.out.print(header);
     }
 
     public static void pizzaSizeOptions() {
         String prompt = """
+                
                 1) Small
                 2) Medium
                 3) Large
