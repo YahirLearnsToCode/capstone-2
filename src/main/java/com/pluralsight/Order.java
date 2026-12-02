@@ -40,15 +40,17 @@ public class Order {
         do {
             PizzaStoreArt.addPizzaItemHeader();
             System.out.println("It's Pizza Time !");
-            OrderItem pizzaItem = new Pizza(); // Creating a Pizza of type OrderItem
-
             System.out.println("What Size Pizza Would You like to Order?");
-            PizzaStoreArt.pizzaSizeOptions();
 
+            // Creating a Pizza with users size
+            Size pizzaSize = inputPizzaSize();
+            OrderItem pizzaItem = new Pizza("Pizza", pizzaSize);
+
+            // Prompting user for Crust Type
             System.out.println("Which Pizza Crust Would You Like?");
             PizzaStoreArt.crustTypeOptions();
 
-            CrustType crustType = inputCrustTypeChoice(); //Takes in user crust type choice and returns the CrustType enum
+            //CrustType crustType = inputCrustTypeChoice(); //Takes in user crust type choice and returns the CrustType enum
 
 
 //            System.out.println("Would You Like Any Meat Toppings?");
@@ -69,32 +71,59 @@ public class Order {
         } while (true);
     }
 
-    public static CrustType inputCrustTypeChoice() {
-        PizzaStoreArt.crustTypeOptions(); // TODO: Add Stuffed Crust Option
-        System.out.print("Your Choice: ");
-        String input = MainApplication.userInput.nextLine().trim();
+    public static Size inputPizzaSize() {
+        while (true) {
+            PizzaStoreArt.pizzaSizeOptions();
+            System.out.print("Your Choice: ");
+            String input = MainApplication.userInput.nextLine().trim();
 
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> {
+                        return Size.SMALL;
+                    }
+                    case 2 -> {
+                        return Size.MEDIUM;
+                    }
+                    case 3 -> {
+                        return Size.LARGE;
+                    }
+                    default -> System.out.println("Enter a Valid Choice");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+            }
+        }
+    }
+
+
+//    public static CrustType inputCrustTypeChoice() {
+//        PizzaStoreArt.crustTypeOptions(); // TODO: Add Stuffed Crust Option
+//        System.out.print("Your Choice: ");
+//        String input = MainApplication.userInput.nextLine().trim();
+//
 //        1) Thin Crust
 //        2) Regular Crust
 //        3) Thick Crust
 //        4) Cauliflower Crust
-
-        try {
-            int choice = Integer.parseInt(input);
-            switch (choice) {
-                case 1 -> {return CrustType.THIN;}
-                case 2 -> Order.displayOrderScreen();
-                case 3 -> Order.displayOrderScreen();
-                case 4 -> Order.displayOrderScreen();
-                case 0 -> cancelOrder();
-                default -> System.out.println("Enter a Valid Choice");
-            }
-
-        } catch (NumberFormatException e) {
-            System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
-        }
-        return CrustType.REGULAR;
-    }
+//
+//        try {
+//            int choice = Integer.parseInt(input);
+//            switch (choice) {
+//                case 1 -> {return CrustType.THIN;}
+//                case 2 -> Order.displayOrderScreen();
+//                case 3 -> Order.displayOrderScreen();
+//                case 4 -> Order.displayOrderScreen();
+//                case 0 -> cancelOrder();
+//                default -> System.out.println("Enter a Valid Choice");
+//            }
+//
+//        } catch (NumberFormatException e) {
+//            System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+//        }
+//        return CrustType.REGULAR;
+//    }
 
     public static boolean cancelOrder() {
         if (cancelOrderConfirmation()) {

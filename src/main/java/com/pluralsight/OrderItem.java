@@ -7,6 +7,10 @@ public abstract class OrderItem {
     private Size size;
     private String name;
 
+    public OrderItem(String name, Size size) {
+        this.name = name;
+        this.size = size;
+    }
     public BigDecimal getPrice() {
         return this.price;
     }
