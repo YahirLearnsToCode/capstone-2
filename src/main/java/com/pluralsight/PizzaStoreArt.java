@@ -94,7 +94,7 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
-    public static void promptCheeseChoice() {
+    public static void cheeseToppingOptions() {
         String prompt = """
                 1) Mozzarella
                 2) Parmesan
