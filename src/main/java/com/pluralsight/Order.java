@@ -55,12 +55,12 @@ public class Order {
         boolean hasStuffedCrust = promptStuffedCrust();
 
         //Creating a pizza with their size, crust type, and stuffed crust choice
-        OrderItem pizzaItem = new Pizza("Pizza", pizzaSize, crustType, hasStuffedCrust);
+        Pizza pizzaItem = new Pizza("Pizza", pizzaSize, crustType, hasStuffedCrust);
 
-        //Prompting user if they want any meat options
-        pizzaItem = promptMeatTopping(pizzaItem);
+        // Prompting user for Toppings
+        promptMeatTopping(pizzaItem);
 
-//            PizzaStoreArt.promptMeatChoice();
+
 //            System.out.println("Would You Like Any Extra Toppings? +"); //TODO: While Loop For Extra
 //            PizzaStoreArt.promptMeatChoice();
 //
@@ -158,10 +158,8 @@ public class Order {
     }
 
     //Prompting user for meat toppings
-    public static Pizza promptMeatTopping(OrderItem pizzaOrderItem) {
+    public static void promptMeatTopping(Pizza pizza) {
         while (true) {
-            Pizza pizza = (Pizza) pizzaOrderItem; //making a Type Pizza object to modify
-
             System.out.println("Would You Like Any Meat Toppings?");
             PizzaStoreArt.meatToppingOptions();
             System.out.print("Your Choice: ");
@@ -172,31 +170,25 @@ public class Order {
                 switch (choice) {
                     case 1 -> {
                         pizza.addPizzaTopping(ToppingName.PEPPERONI);
-                        return pizza;
                     }
                     case 2 -> {
                         pizza.addPizzaTopping(ToppingName.SAUSAGE);
-                        return pizza;
                     }
                     case 3 -> {
                         pizza.addPizzaTopping(ToppingName.HAM);
-                        return pizza;
                     }
                     case 4 -> {
                         pizza.addPizzaTopping(ToppingName.BACON);
-                        return pizza;
                     }
                     case 5 -> {
                         pizza.addPizzaTopping(ToppingName.CHICKEN);
-                        return pizza;
                     }
                     case 6 -> {
                         pizza.addPizzaTopping(ToppingName.MEATBALL);
-                        return pizza;
                     }
                     case 0 -> {
-                        System.out.println("No Meat Added. Moving On..");
-                        return pizza;
+                        System.out.println("Moving On..");
+                        return;
                     }
                     default -> System.out.println("Enter a Valid Choice");
                 }
@@ -206,6 +198,7 @@ public class Order {
         }
     }
 
+   //Cancels the order if user chooses to
     public static boolean cancelOrder() {
         if (cancelOrderConfirmation()) {
             orderItems.clear();
@@ -216,6 +209,7 @@ public class Order {
         return true;
     }
 
+    //Asks for confirmation to cancel the order
     public static boolean cancelOrderConfirmation() {
         while (true) {
             System.out.println("Are You Sure You Want to Cancel Your Order? Y/N");
