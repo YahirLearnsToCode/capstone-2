@@ -81,7 +81,7 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
-    public static void promptMeatChoice() {
+    public static void meatToppingOptions() {
         String prompt = """
                 1) Pepperoni
                 2) Sausage

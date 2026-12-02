@@ -11,11 +11,11 @@ public class Order {
         while (ordering) {
             PizzaStoreArt.orderScreenHeader();
             PizzaStoreArt.orderMenuOptions();
-            ordering = promptUserChoice();
+            ordering = promptOrderChoice();
         }
     }
 
-    public static boolean promptUserChoice() {
+    public static boolean promptOrderChoice() {
         System.out.print("Your Choice: ");
         String input = MainApplication.userInput.nextLine().trim();
 
@@ -47,20 +47,17 @@ public class Order {
            This makes sure that there isn't a pizza object without a size or crust.
         */
 
-        // Prompting user for size
+        //Storing user reponse for pizza size, crust type, and whether they want stuffed crust
         Size pizzaSize = promptPizzaSize();
-
-        // Prompting user for crust type
         CrustType crustType = promptCrustType();
-
-        //Prompting user for stuffed crust option and creating a pizza with their size, crust type, and stuffed crust choice
         boolean hasStuffedCrust = promptStuffedCrust();
+
+        //Creating a pizza with their size, crust type, and stuffed crust choice
         OrderItem pizzaItem = new Pizza("Pizza", pizzaSize, crustType, hasStuffedCrust);
 
         //Prompting user if they want any meat options
+        boolean hasMeat = promptMeatTopping();
 
-
-//            System.out.println("Would You Like Any Meat Toppings?");
 //            PizzaStoreArt.promptMeatChoice();
 //            System.out.println("Would You Like Any Extra Toppings? +"); //TODO: While Loop For Extra
 //            PizzaStoreArt.promptMeatChoice();
@@ -76,6 +73,7 @@ public class Order {
 //            PizzaStoreArt.promptRegularToppingChoice();
     }
 
+    // Prompting user for size
     public static Size promptPizzaSize() {
         while (true) {
             System.out.println("What Size Pizza Would You like to Order?");
@@ -103,10 +101,11 @@ public class Order {
         }
     }
 
+    // Prompting user for crust type
     public static CrustType promptCrustType() {
         while (true) {
             System.out.println("Which Pizza Crust Would You Like?");
-            PizzaStoreArt.crustTypeOptions(); // TODO: Add Stuffed Crust Option
+            PizzaStoreArt.crustTypeOptions();
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
@@ -133,6 +132,7 @@ public class Order {
         }
     }
 
+    //Prompting user for stuffed crust option
     public static boolean promptStuffedCrust() {
         while (true) {
             System.out.println("Would You Like Stuffed Crust? Y/N");
@@ -152,6 +152,43 @@ public class Order {
                 }
                 default -> System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
             }
+        }
+    }
+
+    //Prompting user for meat toppings
+    public static boolean promptMeatTopping() {
+        while (true) {
+            System.out.println("Would You Like Any Meat Toppings?");
+            PizzaStoreArt.meatToppingOptions();
+            System.out.print("Your Choice: ");
+            String input = MainApplication.userInput.nextLine().trim();
+
+//            try {
+//                int choice = Integer.parseInt(input);
+//                switch (choice) {
+//                    case 1 -> {
+//                        Pizza.addMeatToPizza();
+//                    }
+//                    case 2 -> {
+//                        return CrustType.REGULAR;
+//                    }
+//                    case 3 -> {
+//                        return CrustType.THICK;
+//                    }
+//                    case 4 -> {
+//                        return CrustType.CAULIFLOWER;
+//                    }
+//                    case 5 -> {
+//                        return CrustType.THIN;
+//                    }
+//                    case 6 -> {
+//                        return CrustType.REGULAR;
+//                    }
+//                    default -> System.out.println("Enter a Valid Choice");
+//                }
+//            } catch (NumberFormatException e) {
+//                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+//            }
         }
     }
 

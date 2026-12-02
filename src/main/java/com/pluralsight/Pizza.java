@@ -9,4 +9,8 @@ public class Pizza extends OrderItem{
         this.crustType = crustType;
         this.hasStuffedCrust = hasStuffedCrust;
     }
+
+    public static void addMeatToPizza() {
+
+    }
 }
