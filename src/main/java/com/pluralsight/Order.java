@@ -60,24 +60,11 @@ public class Order {
         // Prompting user for Toppings
         promptMeatTopping(pizzaItem);
         promptCheeseTopping(pizzaItem);
+        promptRegularTopping(pizzaItem);
 
-
-
-//            System.out.println("Would You Like Any Extra Toppings? +"); //TODO: While Loop For Extra
-//            PizzaStoreArt.promptMeatChoice();
-//
-//            System.out.println("Choose Your Cheese Type");
-//            PizzaStoreArt.promptCheeseChoice();
-//            System.out.println("Would You Like Extra Cheese? +"); //TODO: While Loop For Extra
-//            PizzaStoreArt.promptCheeseChoice();
-//
-//            System.out.println("Choose Your Regular Toppings");
-//            PizzaStoreArt.promptRegularToppingChoice();
-//            System.out.println("Would You Like Any Extra Toppings? +"); //TODO: While Loop For Extra
-//            PizzaStoreArt.promptRegularToppingChoice();
     }
 
-    // Prompting user for size
+    //Prompting user for size
     public static Size promptPizzaSize() {
         while (true) {
             System.out.println("What Size Pizza Would You like to Order?");
@@ -105,7 +92,7 @@ public class Order {
         }
     }
 
-    // Prompting user for crust type
+    //Prompting user for crust type
     public static CrustType promptCrustType() {
         while (true) {
             System.out.println("Which Pizza Crust Would You Like?");
@@ -200,7 +187,7 @@ public class Order {
         }
     }
 
-    //prompting user for cheese toppings
+    //Prompting user for cheese toppings
     public static void promptCheeseTopping(Pizza pizza) {
         while (true) {
             System.out.println("Would You Like Any Cheese Toppings?");
@@ -208,67 +195,117 @@ public class Order {
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
-        try {
-            int choice = Integer.parseInt(input);
-            switch (choice) {
-                case 1 -> {
-                    pizza.addPizzaTopping(ToppingName.MOZZARELLA);
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> {
+                        pizza.addPizzaTopping(ToppingName.MOZZARELLA);
+                    }
+                    case 2 -> {
+                        pizza.addPizzaTopping(ToppingName.PARMESAN);
+                    }
+                    case 3 -> {
+                        pizza.addPizzaTopping(ToppingName.RICOTTA);
+                    }
+                    case 4 -> {
+                        pizza.addPizzaTopping(ToppingName.GOATCHEESE);
+                    }
+                    case 5 -> {
+                        pizza.addPizzaTopping(ToppingName.FETA);
+                    }
+                    case 0 -> {
+                        System.out.println("Moving On..");
+                        return;
+                    }
+                    default -> System.out.println("Enter a Valid Choice");
                 }
-                case 2 -> {
-                    pizza.addPizzaTopping(ToppingName.PARMESAN);
-                }
-                case 3 -> {
-                    pizza.addPizzaTopping(ToppingName.RICOTTA);
-                }
-                case 4 -> {
-                    pizza.addPizzaTopping(ToppingName.GOATCHEESE);
-                }
-                case 5 -> {
-                    pizza.addPizzaTopping(ToppingName.FETA);
-                }
-                case 0 -> {
-                    System.out.println("Moving On..");
-                    return;
-                }
-                default -> System.out.println("Enter a Valid Choice");
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
             }
-        } catch (NumberFormatException e) {
-            System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
         }
     }
-}
 
-//Cancels the order if user chooses to
-public static boolean cancelOrder() {
-    if (cancelOrderConfirmation()) {
-        orderItems.clear();
-        System.out.println("Order Cancelled. Returning to Home Screen...");
-        return false;
-    }
-    System.out.println("No Changes Made. Returning to Order Screen... ");
-    return true;
-}
+    //Prompting user for regular toppings
+    public static void promptRegularTopping(Pizza pizza) {
+        while (true) {
+            System.out.println("Choose Your Regular Toppings");
+            PizzaStoreArt.regularToppingOptions();
+            System.out.print("Your Choice: ");
+            String input = MainApplication.userInput.nextLine().trim();
 
-//Asks for confirmation to cancel the order
-public static boolean cancelOrderConfirmation() {
-    while (true) {
-        System.out.println("Are You Sure You Want to Cancel Your Order? Y/N");
-        String input = MainApplication.userInput.nextLine().trim();
-
-        if (input.isEmpty()) {
-            System.out.println("Choice Cannot Be Blank");
-            continue;
-        }
-
-        switch (input.toUpperCase()) {
-            case "Y" -> {
-                return true;
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> {
+                        pizza.addPizzaTopping(ToppingName.ONIONS);
+                    }
+                    case 2 -> {
+                        pizza.addPizzaTopping(ToppingName.MUSHROOMS);
+                    }
+                    case 3 -> {
+                        pizza.addPizzaTopping(ToppingName.BELLPEPPERS);
+                    }
+                    case 4 -> {
+                        pizza.addPizzaTopping(ToppingName.OLIVES);
+                    }
+                    case 5 -> {
+                        pizza.addPizzaTopping(ToppingName.TOMATOES);
+                    }
+                    case 6 -> {
+                        pizza.addPizzaTopping(ToppingName.SPINACH);
+                    }
+                    case 7 -> {
+                        pizza.addPizzaTopping(ToppingName.BASIL);
+                    }
+                    case 8 -> {
+                        pizza.addPizzaTopping(ToppingName.PINEAPPLE);
+                    }
+                    case 9 -> {
+                        pizza.addPizzaTopping(ToppingName.ANCHOVIES);
+                    }
+                    case 0 -> {
+                        System.out.println("Moving On..");
+                        return;
+                    }
+                    default -> System.out.println("Enter a Valid Choice");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
             }
-            case "N" -> {
-                return false;
-            }
-            default -> System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
         }
     }
-}
+
+    //Cancels the order if user chooses to
+    public static boolean cancelOrder() {
+        if (cancelOrderConfirmation()) {
+            orderItems.clear();
+            System.out.println("Order Cancelled. Returning to Home Screen...");
+            return false;
+        }
+        System.out.println("No Changes Made. Returning to Order Screen... ");
+        return true;
+    }
+
+    //Asks for confirmation to cancel the order
+    public static boolean cancelOrderConfirmation() {
+        while (true) {
+            System.out.println("Are You Sure You Want to Cancel Your Order? Y/N");
+            String input = MainApplication.userInput.nextLine().trim();
+
+            if (input.isEmpty()) {
+                System.out.println("Choice Cannot Be Blank");
+                continue;
+            }
+
+            switch (input.toUpperCase()) {
+                case "Y" -> {
+                    return true;
+                }
+                case "N" -> {
+                    return false;
+                }
+                default -> System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+            }
+        }
+    }
 }

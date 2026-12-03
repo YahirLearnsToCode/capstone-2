@@ -24,7 +24,7 @@ public class Pizza extends OrderItem {
 
     public void addPizzaTopping(ToppingName topping) {
         if (pizzaToppings.contains(topping) && !topping.hasExtraTopping()) {
-            System.out.println("Adding Extra: " + topping.name());
+            System.out.println("Adding Extra " + topping.name());
             topping.isExtraTopping();
             pizzaToppings.add(topping);
 

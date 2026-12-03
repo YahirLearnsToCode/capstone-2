@@ -20,6 +20,7 @@ public enum ToppingName {
     ONIONS(ToppingType.REGULAR),
     MUSHROOMS(ToppingType.REGULAR),
     BELLPEPPERS(ToppingType.REGULAR),
+    OLIVES(ToppingType.REGULAR),
     TOMATOES(ToppingType.REGULAR),
     SPINACH(ToppingType.REGULAR),
     BASIL(ToppingType.REGULAR),

@@ -106,7 +106,7 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
-    public static void promptRegularToppingChoice() {
+    public static void regularToppingOptions() {
         String prompt = """
                 1) Onions
                 2) Mushrooms
@@ -122,7 +122,7 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
-    public static void promptSauceChoice() {
+    public static void sauceOptions() {
         String prompt = """
                 1) Marinara
                 2) Alfredo
