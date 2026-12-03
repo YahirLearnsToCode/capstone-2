@@ -34,6 +34,10 @@ public enum ToppingName {
     BBQ(ToppingType.SAUCE),
     BUFFALO(ToppingType.SAUCE),
     OLIVEOIL(ToppingType.SAUCE),
+
+    //Side Options
+    REDPEPPER(ToppingType.SIDE),
+    SIDEOFPARM(ToppingType.SIDE)
     ;
 
     //Assigns a topping type to each topping on the menu

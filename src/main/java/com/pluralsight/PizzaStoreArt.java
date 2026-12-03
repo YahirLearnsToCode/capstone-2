@@ -135,6 +135,15 @@ public class PizzaStoreArt {
         System.out.println(prompt);
     }
 
+    public static void sideOptions() {
+        String prompt = """
+                1) Red Pepper
+                2) Parmesan
+                0) All Done Here, Next...
+                """;
+        System.out.println(prompt);
+    }
+
     //endregion ##### End of Pizza region ####
 
     //endregion

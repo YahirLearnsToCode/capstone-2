@@ -57,18 +57,22 @@ public class Order {
         //Creating a pizza with their size, crust type, and stuffed crust choice
         Pizza pizzaItem = new Pizza("Pizza", pizzaSize, crustType, hasStuffedCrust);
 
-        // Prompting user for Toppings
+        //Prompting user for Toppings
         promptMeatTopping(pizzaItem);
         promptCheeseTopping(pizzaItem);
         promptRegularTopping(pizzaItem);
         promptSauce(pizzaItem);
+        promptSide(pizzaItem);
+
+        //Adding Pizza to OrderItems List
+        addItemToCart(pizzaItem);
 
     }
-
+    //TODO: Add Custom Topping Options Depending on if the user has selected it or not
     //Prompting user for size
     public static Size promptPizzaSize() {
         while (true) {
-            System.out.println("What Size Pizza Would You like to Order?");
+            System.out.println("What Size Pizza Would You like To Order?");
             PizzaStoreArt.pizzaSizeOptions();
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
@@ -283,6 +287,31 @@ public class Order {
         }
     }
 
+    //Prompting user for sides on their pizza order.
+    public static void promptSide(Pizza pizza) {
+        while (true) {
+            System.out.println("Do You Want Any Sides? - (psst they're free)");
+            PizzaStoreArt.sideOptions();
+            System.out.print("Your Choice: ");
+            String input = MainApplication.userInput.nextLine().trim();
+
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> pizza.addPizzaTopping(ToppingName.REDPEPPER);
+                    case 2 -> pizza.addPizzaTopping(ToppingName.SIDEOFPARM);
+                    case 0 -> {
+                        System.out.println("Moving On..");
+                        return;
+                    }
+                    default -> System.out.println("Enter a Valid Choice");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+            }
+        }
+    }
+
     //Cancels the order if user chooses to
     public static boolean cancelOrder() {
         if (cancelOrderConfirmation()) {
@@ -290,7 +319,7 @@ public class Order {
             System.out.println("Order Cancelled. Returning to Home Screen...");
             return false;
         }
-        System.out.println("No Changes Made. Returning to Order Screen... ");
+        System.out.println("No Changes Made. Returning To Order Screen... ");
         return true;
     }
 
@@ -315,5 +344,12 @@ public class Order {
                 default -> System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
             }
         }
+    }
+
+    //Adds orderItem to orderItems ArrayList
+    public static void addItemToCart(OrderItem orderItem){
+        orderItems.add(orderItem);
+        System.out.println("Your " + orderItem.getName() + " Has Been Added To Your Cart");
+        System.out.println("Go To Checkout To View All Of Your Pending Orders");
     }
 }

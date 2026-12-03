@@ -29,7 +29,7 @@ public class Pizza extends OrderItem {
             pizzaToppings.add(topping);
 
         } else if (!pizzaToppings.contains(topping)) {
-            System.out.println(topping.name() + " Added to Pizza");
+            System.out.println(topping.name() + " Added To Pizza");
             pizzaToppings.add(topping);
 
         } else {
