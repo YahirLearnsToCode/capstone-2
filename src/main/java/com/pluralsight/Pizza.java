@@ -21,16 +21,16 @@ public class Pizza extends OrderItem {
     }
 
     private final ArrayList<ToppingName> pizzaToppings = new ArrayList<>();
+    private final ArrayList<ToppingName> extraToppings = new ArrayList<>();
 
     public void addPizzaTopping(ToppingName topping) {
-        if (pizzaToppings.contains(topping) && !topping.hasExtraTopping()) {
-            System.out.println("Adding Extra " + topping.name());
-            topping.isExtraTopping();
-            pizzaToppings.add(topping);
-
-        } else if (!pizzaToppings.contains(topping)) {
+        if (!pizzaToppings.contains(topping)) {
             System.out.println(topping.name() + " Added To Pizza");
             pizzaToppings.add(topping);
+
+        } else if (pizzaToppings.contains(topping) && !extraToppings.contains(topping)) {
+            System.out.println("Adding Extra " + topping.name());
+            extraToppings.add(topping);
 
         } else {
             System.out.println("This Pizza Already Has Extra " + topping.name());

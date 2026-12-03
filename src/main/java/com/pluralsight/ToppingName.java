@@ -42,7 +42,6 @@ public enum ToppingName {
 
     //Assigns a topping type to each topping on the menu
     private final ToppingType toppingType;
-    private boolean hasExtra;
 
     ToppingName(ToppingType toppingType) {
         this.toppingType = toppingType;
@@ -50,15 +49,5 @@ public enum ToppingName {
 
     public ToppingType getType() {
         return this.toppingType;
-    }
-
-    //Sets hasExtra to True after being called meaning an extra topping of the exact topping was just added to the pizza
-    public void isExtraTopping() {
-        this.hasExtra = true;
-    }
-
-    //returns whether this topping already has an extra
-    public boolean hasExtraTopping() {
-        return this.hasExtra;
     }
 }
