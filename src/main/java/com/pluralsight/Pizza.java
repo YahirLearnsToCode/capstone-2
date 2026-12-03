@@ -23,6 +23,7 @@ public class Pizza extends OrderItem {
     private final ArrayList<ToppingName> pizzaToppings = new ArrayList<>();
     private final ArrayList<ToppingName> extraToppings = new ArrayList<>();
 
+    // Adding topping to pizza order
     public void addPizzaTopping(ToppingName topping) {
         if (!pizzaToppings.contains(topping)) {
             System.out.println(topping.name() + " Added To Pizza");
@@ -35,6 +36,26 @@ public class Pizza extends OrderItem {
         } else {
             System.out.println("This Pizza Already Has Extra " + topping.name());
         }
+    }
+
+    // Print out appropriate topping options list and modify the options list based on topping availability.
+    public void printToppingOptions(ArrayList<ToppingName> toppingOptions) {
+
+        int  count = 1;
+        for (ToppingName topping : toppingOptions) {
+            if (!pizzaToppings.contains(topping)) {
+                System.out.println(count + ") " + topping.getName());
+                count++;
+
+            } else if (pizzaToppings.contains(topping) && !extraToppings.contains(topping)) {
+                System.out.println(count + ") " + topping.getName() + " (add extra)");
+                count++;
+            } else {
+                System.out.println(count + ") " + topping.getName() + " (extra limit reached)");
+                count++;
+            }
+        }
+        System.out.println("0) All Done Here, Next...");
     }
 
     public boolean hasMeat() {

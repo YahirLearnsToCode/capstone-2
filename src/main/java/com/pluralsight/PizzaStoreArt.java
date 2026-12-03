@@ -63,12 +63,11 @@ public class PizzaStoreArt {
 
     public static void pizzaSizeOptions() {
         String prompt = """
-                
                 1) Small
                 2) Medium
                 3) Large
                 """;
-        System.out.println(prompt);
+        System.out.print(prompt);
     }
 
     public static void crustTypeOptions() {
@@ -78,72 +77,8 @@ public class PizzaStoreArt {
                 3) Thick Crust
                 4) Cauliflower Crust
                 """;
-        System.out.println(prompt);
+        System.out.print(prompt);
     }
-
-    public static void meatToppingOptions() {
-        String prompt = """
-                1) Pepperoni
-                2) Sausage
-                3) Ham
-                4) Bacon
-                5) Chicken
-                6) Meatball
-                0) All Done Here, Next...
-                """;
-        System.out.println(prompt);
-    }
-
-    public static void cheeseToppingOptions() {
-        String prompt = """
-                1) Mozzarella
-                2) Parmesan
-                3) Ricotta
-                4) Goat Cheese
-                5) Feta
-                0) All Done Here, Next...
-                """;
-        System.out.println(prompt);
-    }
-
-    public static void regularToppingOptions() {
-        String prompt = """
-                1) Onions
-                2) Mushrooms
-                3) Bell Peppers
-                4) Olives
-                5) Tomatoes
-                6) Spinach
-                7) Basil
-                8) Pineapple
-                9) Anchovies
-                0) All Done Here, Next...
-                """;
-        System.out.println(prompt);
-    }
-
-    public static void sauceOptions() {
-        String prompt = """
-                1) Marinara
-                2) Alfredo
-                3) Pesto
-                4) BBQ
-                5) Buffalo
-                6) Olive Oil
-                0) All Done Here, Next...
-                """;
-        System.out.println(prompt);
-    }
-
-    public static void sideOptions() {
-        String prompt = """
-                1) Red Pepper
-                2) Parmesan
-                0) All Done Here, Next...
-                """;
-        System.out.println(prompt);
-    }
-
     //endregion ##### End of Pizza region ####
 
     //endregion

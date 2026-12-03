@@ -1,6 +1,7 @@
 package com.pluralsight;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Order {
     private static final ArrayList<OrderItem> orderItems = new ArrayList<>();
@@ -68,6 +69,7 @@ public class Order {
         addItemToCart(pizzaItem);
 
     }
+
     //TODO: Add Custom Topping Options Depending on if the user has selected it or not
     //Prompting user for size
     public static Size promptPizzaSize() {
@@ -81,12 +83,15 @@ public class Order {
                 int choice = Integer.parseInt(input);
                 switch (choice) {
                     case 1 -> {
+                        System.out.println("Preparing a Small Pizza...");
                         return Size.SMALL;
                     }
                     case 2 -> {
+                        System.out.println("Preparing a Medium Pizza");
                         return Size.MEDIUM;
                     }
                     case 3 -> {
+                        System.out.println("Preparing a Large Pizza");
                         return Size.LARGE;
                     }
                     default -> System.out.println("Enter a Valid Choice");
@@ -109,15 +114,19 @@ public class Order {
                 int choice = Integer.parseInt(input);
                 switch (choice) {
                     case 1 -> {
+                        System.out.println("Thin Crust? Got it..");
                         return CrustType.THIN;
                     }
                     case 2 -> {
+                        System.out.println("Regular Crust? No Problem..");
                         return CrustType.REGULAR;
                     }
                     case 3 -> {
+                        System.out.println("Thick Crust Is Even Better When It's Stuffed Crust..");
                         return CrustType.THICK;
                     }
                     case 4 -> {
+                        System.out.println("Trying To Cut Down On Those Carbs I See..");
                         return CrustType.CAULIFLOWER;
                     }
                     default -> System.out.println("Enter a Valid Choice");
@@ -141,9 +150,11 @@ public class Order {
 
             switch (input.toUpperCase()) {
                 case "Y" -> {
+                    System.out.println("Stuffed Crust, You Got it..");
                     return true;
                 }
                 case "N" -> {
+                    System.out.println("No Problem, Stuffed Crust Isn't For Everyone..");
                     return false;
                 }
                 default -> System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
@@ -155,7 +166,16 @@ public class Order {
     public static void promptMeatTopping(Pizza pizza) {
         while (true) {
             System.out.println("Would You Like Any Meat Toppings?");
-            PizzaStoreArt.meatToppingOptions();
+
+            ArrayList<ToppingName> listOfToppings = new ArrayList<>(List.of(
+                    ToppingName.PEPPERONI,
+                    ToppingName.SAUSAGE,
+                    ToppingName.HAM,
+                    ToppingName.BACON,
+                    ToppingName.CHICKEN,
+                    ToppingName.MEATBALL));
+
+            pizza.printToppingOptions(listOfToppings);
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
@@ -184,7 +204,13 @@ public class Order {
     public static void promptCheeseTopping(Pizza pizza) {
         while (true) {
             System.out.println("Would You Like Any Cheese Toppings?");
-            PizzaStoreArt.cheeseToppingOptions();
+            ArrayList<ToppingName> listOfToppings = new ArrayList<>(List.of(
+                    ToppingName.MOZZARELLA,
+                    ToppingName.PARMESAN,
+                    ToppingName.RICOTTA,
+                    ToppingName.GOATCHEESE,
+                    ToppingName.FETA));
+            pizza.printToppingOptions(listOfToppings);
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
@@ -211,8 +237,18 @@ public class Order {
     //Prompting user for regular toppings
     public static void promptRegularTopping(Pizza pizza) {
         while (true) {
-            System.out.println("Choose Your Regular Toppings");
-            PizzaStoreArt.regularToppingOptions();
+            System.out.println("Choose Your Regular Toppings:");
+            ArrayList<ToppingName> listOfToppings = new ArrayList<>(List.of(
+                    ToppingName.ONIONS,
+                    ToppingName.MUSHROOMS,
+                    ToppingName.BELLPEPPERS,
+                    ToppingName.OLIVES,
+                    ToppingName.TOMATOES,
+                    ToppingName.SPINACH,
+                    ToppingName.BASIL,
+                    ToppingName.PINEAPPLE,
+                    ToppingName.ANCHOVIES));
+            pizza.printToppingOptions(listOfToppings);
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
@@ -243,8 +279,15 @@ public class Order {
     //Prompting user for pizza sauce. returning after adding 1 sauce because a pizza only has one sauce base
     public static void promptSauce(Pizza pizza) {
         while (true) {
-            System.out.println("Choose Your Sauce");
-            PizzaStoreArt.sauceOptions();
+            System.out.println("Choose Your Sauce:");
+            ArrayList<ToppingName> listOfToppings = new ArrayList<>(List.of(
+                    ToppingName.MARINARA,
+                    ToppingName.ALFREDO,
+                    ToppingName.PESTO,
+                    ToppingName.BBQ,
+                    ToppingName.BUFFALO,
+                    ToppingName.OLIVEOIL));
+            pizza.printToppingOptions(listOfToppings);
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
@@ -291,7 +334,10 @@ public class Order {
     public static void promptSide(Pizza pizza) {
         while (true) {
             System.out.println("Do You Want Any Sides? - (psst they're free)");
-            PizzaStoreArt.sideOptions();
+            ArrayList<ToppingName> listOfToppings = new ArrayList<>(List.of(
+                    ToppingName.REDPEPPER,
+                    ToppingName.SIDEOFPARM));
+            pizza.printToppingOptions(listOfToppings);
             System.out.print("Your Choice: ");
             String input = MainApplication.userInput.nextLine().trim();
 
@@ -347,7 +393,7 @@ public class Order {
     }
 
     //Adds orderItem to orderItems ArrayList
-    public static void addItemToCart(OrderItem orderItem){
+    public static void addItemToCart(OrderItem orderItem) {
         orderItems.add(orderItem);
         System.out.println("Your " + orderItem.getName() + " Has Been Added To Your Cart");
         System.out.println("Go To Checkout To View All Of Your Pending Orders");

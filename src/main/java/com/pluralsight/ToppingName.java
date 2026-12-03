@@ -2,52 +2,60 @@ package com.pluralsight;
 
 public enum ToppingName {
     // Premium meat toppings
-    PEPPERONI(ToppingType.MEAT),
-    SAUSAGE(ToppingType.MEAT),
-    HAM(ToppingType.MEAT),
-    BACON(ToppingType.MEAT),
-    CHICKEN(ToppingType.MEAT),
-    MEATBALL(ToppingType.MEAT),
+    PEPPERONI(ToppingType.MEAT, "Pepperoni"),
+    SAUSAGE(ToppingType.MEAT, "Sausage"),
+    HAM(ToppingType.MEAT, "Ham"),
+    BACON(ToppingType.MEAT, "Bacon"),
+    CHICKEN(ToppingType.MEAT, "Chicken"),
+    MEATBALL(ToppingType.MEAT, "MeatBall"),
 
     // Premium cheese toppings
-    MOZZARELLA(ToppingType.CHEESE),
-    PARMESAN(ToppingType.CHEESE),
-    RICOTTA(ToppingType.CHEESE),
-    GOATCHEESE(ToppingType.CHEESE),
-    FETA(ToppingType.CHEESE),
+    MOZZARELLA(ToppingType.CHEESE, "Mozarella"),
+    PARMESAN(ToppingType.CHEESE, "Parmesan"),
+    RICOTTA(ToppingType.CHEESE, "Ricotta"),
+    GOATCHEESE(ToppingType.CHEESE, "Goat Cheese"),
+    FETA(ToppingType.CHEESE, "Feta"),
 
     // Regular toppings
-    ONIONS(ToppingType.REGULAR),
-    MUSHROOMS(ToppingType.REGULAR),
-    BELLPEPPERS(ToppingType.REGULAR),
-    OLIVES(ToppingType.REGULAR),
-    TOMATOES(ToppingType.REGULAR),
-    SPINACH(ToppingType.REGULAR),
-    BASIL(ToppingType.REGULAR),
-    PINEAPPLE(ToppingType.REGULAR),
-    ANCHOVIES(ToppingType.REGULAR),
+    ONIONS(ToppingType.REGULAR, "Onions"),
+    MUSHROOMS(ToppingType.REGULAR, "Mushrooms"),
+    BELLPEPPERS(ToppingType.REGULAR, "Bell Peppers"),
+    OLIVES(ToppingType.REGULAR, "Olives"),
+    TOMATOES(ToppingType.REGULAR, "Tomatoes"),
+    SPINACH(ToppingType.REGULAR, "Spinach"),
+    BASIL(ToppingType.REGULAR, "Basil"),
+    PINEAPPLE(ToppingType.REGULAR, "Pineapple"),
+    ANCHOVIES(ToppingType.REGULAR, "Anchovies"),
 
     //Sauce Toppings
-    MARINARA(ToppingType.SAUCE),
-    ALFREDO(ToppingType.SAUCE),
-    PESTO(ToppingType.SAUCE),
-    BBQ(ToppingType.SAUCE),
-    BUFFALO(ToppingType.SAUCE),
-    OLIVEOIL(ToppingType.SAUCE),
+    MARINARA(ToppingType.SAUCE, "Marinara"),
+    ALFREDO(ToppingType.SAUCE, "Alfredo"),
+    PESTO(ToppingType.SAUCE, "Pesto"),
+    BBQ(ToppingType.SAUCE, "BBQ"),
+    BUFFALO(ToppingType.SAUCE, "Buffalo"),
+    OLIVEOIL(ToppingType.SAUCE, "Olive Oil"),
 
     //Side Options
-    REDPEPPER(ToppingType.SIDE),
-    SIDEOFPARM(ToppingType.SIDE)
+    REDPEPPER(ToppingType.SIDE, "Red Pepper"),
+    SIDEOFPARM(ToppingType.SIDE, "Parmesan")
     ;
 
     //Assigns a topping type to each topping on the menu
     private final ToppingType toppingType;
+    private final String name;
 
-    ToppingName(ToppingType toppingType) {
+    //setting a name to each Enum for easy display name on menus
+    ToppingName(ToppingType toppingType, String name) {
         this.toppingType = toppingType;
+        this.name = name;
+    }
+
+    public String getName() {
+        return this.name;
     }
 
     public ToppingType getType() {
         return this.toppingType;
     }
+
 }
