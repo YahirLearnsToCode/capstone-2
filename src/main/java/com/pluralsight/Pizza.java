@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Pizza extends OrderItem {
@@ -41,7 +42,7 @@ public class Pizza extends OrderItem {
     // Print out appropriate topping options list and modify the options list based on topping availability.
     public void printToppingOptions(ArrayList<ToppingName> toppingOptions) {
 
-        int  count = 1;
+        int count = 1;
         for (ToppingName topping : toppingOptions) {
             if (!pizzaToppings.contains(topping)) {
                 System.out.println(count + ") " + topping.getName());
@@ -58,13 +59,64 @@ public class Pizza extends OrderItem {
         System.out.println("0) All Done Here, Next...");
     }
 
-    public boolean hasMeat() {
-        for (ToppingName topping : pizzaToppings) {
-            if (topping.getType() == ToppingType.MEAT) {
-                this.hasMeat = true;
-                return this.hasMeat;
-            }
+    //Getting base price based on the size of the pizza
+    public BigDecimal getBasePrice() {
+        return switch (getSize()) {
+            case SMALL -> new BigDecimal("8.50");
+            case MEDIUM -> new BigDecimal("12.00");
+            case LARGE -> new BigDecimal("16.50");
+        };
+    }
+
+    //Getting base price for cheese and meat. if it's neither than its free
+    public BigDecimal getToppingPrice(ToppingName topping) {
+        if (topping.getType() == ToppingType.MEAT) {
+            return switch (getSize()) {
+                case SMALL -> new BigDecimal("1.00");
+                case MEDIUM -> new BigDecimal("2.00");
+                case LARGE -> new BigDecimal("3.00");
+            };
+        } else if (topping.getType() == ToppingType.CHEESE) {
+            return switch (getSize()) {
+                case SMALL -> new BigDecimal("0.75");
+                case MEDIUM -> new BigDecimal("1.50");
+                case LARGE -> new BigDecimal("2.25");
+            };
         }
-        return this.hasMeat;
+        return BigDecimal.ZERO;
+    }
+
+    //Getting extra topping price for cheese and meat, again, if neither than it's free
+    public BigDecimal getExtraToppingPrice(ToppingName topping) {
+        if (topping.getType() == ToppingType.MEAT) {
+            return switch (getSize()) {
+                case SMALL -> new BigDecimal("0.50");
+                case MEDIUM -> new BigDecimal("1.00");
+                case LARGE -> new BigDecimal("1.50");
+            };
+        } else if (topping.getType() == ToppingType.CHEESE) {
+            return switch (getSize()) {
+                case SMALL -> new BigDecimal("0.30");
+                case MEDIUM -> new BigDecimal("0.60");
+                case LARGE -> new BigDecimal("0.90");
+            };
+        }
+        return BigDecimal.ZERO;
+    }
+
+    //Getting total price of the pizza.
+    @Override
+    public BigDecimal getPrice() {
+        BigDecimal totalPrice = getBasePrice();
+
+        for (ToppingName topping : pizzaToppings) {
+            totalPrice = totalPrice.add(getToppingPrice(topping));
+        }
+
+        for (ToppingName topping : extraToppings) {
+            totalPrice = totalPrice.add(getExtraToppingPrice(topping));
+        }
+
+        return totalPrice;
     }
 }

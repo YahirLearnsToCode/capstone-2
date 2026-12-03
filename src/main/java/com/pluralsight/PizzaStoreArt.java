@@ -49,7 +49,7 @@ public class PizzaStoreArt {
         System.out.print(options);
     }
 
-    //region Methods used for adding pizza to order and its prompts to user
+    //region Methods used for designing pizza order and print its non-changing menu options to user
     public static void addPizzaItemHeader() {
         String header = """
                                    •
