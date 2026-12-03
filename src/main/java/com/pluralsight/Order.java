@@ -61,6 +61,7 @@ public class Order {
         promptMeatTopping(pizzaItem);
         promptCheeseTopping(pizzaItem);
         promptRegularTopping(pizzaItem);
+        promptSauce(pizzaItem);
 
     }
 
@@ -157,24 +158,12 @@ public class Order {
             try {
                 int choice = Integer.parseInt(input);
                 switch (choice) {
-                    case 1 -> {
-                        pizza.addPizzaTopping(ToppingName.PEPPERONI);
-                    }
-                    case 2 -> {
-                        pizza.addPizzaTopping(ToppingName.SAUSAGE);
-                    }
-                    case 3 -> {
-                        pizza.addPizzaTopping(ToppingName.HAM);
-                    }
-                    case 4 -> {
-                        pizza.addPizzaTopping(ToppingName.BACON);
-                    }
-                    case 5 -> {
-                        pizza.addPizzaTopping(ToppingName.CHICKEN);
-                    }
-                    case 6 -> {
-                        pizza.addPizzaTopping(ToppingName.MEATBALL);
-                    }
+                    case 1 -> pizza.addPizzaTopping(ToppingName.PEPPERONI);
+                    case 2 -> pizza.addPizzaTopping(ToppingName.SAUSAGE);
+                    case 3 -> pizza.addPizzaTopping(ToppingName.HAM);
+                    case 4 -> pizza.addPizzaTopping(ToppingName.BACON);
+                    case 5 -> pizza.addPizzaTopping(ToppingName.CHICKEN);
+                    case 6 -> pizza.addPizzaTopping(ToppingName.MEATBALL);
                     case 0 -> {
                         System.out.println("Moving On..");
                         return;
@@ -198,21 +187,11 @@ public class Order {
             try {
                 int choice = Integer.parseInt(input);
                 switch (choice) {
-                    case 1 -> {
-                        pizza.addPizzaTopping(ToppingName.MOZZARELLA);
-                    }
-                    case 2 -> {
-                        pizza.addPizzaTopping(ToppingName.PARMESAN);
-                    }
-                    case 3 -> {
-                        pizza.addPizzaTopping(ToppingName.RICOTTA);
-                    }
-                    case 4 -> {
-                        pizza.addPizzaTopping(ToppingName.GOATCHEESE);
-                    }
-                    case 5 -> {
-                        pizza.addPizzaTopping(ToppingName.FETA);
-                    }
+                    case 1 -> pizza.addPizzaTopping(ToppingName.MOZZARELLA);
+                    case 2 -> pizza.addPizzaTopping(ToppingName.PARMESAN);
+                    case 3 -> pizza.addPizzaTopping(ToppingName.RICOTTA);
+                    case 4 -> pizza.addPizzaTopping(ToppingName.GOATCHEESE);
+                    case 5 -> pizza.addPizzaTopping(ToppingName.FETA);
                     case 0 -> {
                         System.out.println("Moving On..");
                         return;
@@ -236,32 +215,61 @@ public class Order {
             try {
                 int choice = Integer.parseInt(input);
                 switch (choice) {
+                    case 1 -> pizza.addPizzaTopping(ToppingName.ONIONS);
+                    case 2 -> pizza.addPizzaTopping(ToppingName.MUSHROOMS);
+                    case 3 -> pizza.addPizzaTopping(ToppingName.BELLPEPPERS);
+                    case 4 -> pizza.addPizzaTopping(ToppingName.OLIVES);
+                    case 5 -> pizza.addPizzaTopping(ToppingName.TOMATOES);
+                    case 6 -> pizza.addPizzaTopping(ToppingName.SPINACH);
+                    case 7 -> pizza.addPizzaTopping(ToppingName.BASIL);
+                    case 8 -> pizza.addPizzaTopping(ToppingName.PINEAPPLE);
+                    case 9 -> pizza.addPizzaTopping(ToppingName.ANCHOVIES);
+                    case 0 -> {
+                        System.out.println("Moving On..");
+                        return;
+                    }
+                    default -> System.out.println("Enter a Valid Choice");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+            }
+        }
+    }
+
+    //Prompting user for pizza sauce. returning after adding 1 sauce because a pizza only has one sauce base
+    public static void promptSauce(Pizza pizza) {
+        while (true) {
+            System.out.println("Choose Your Sauce");
+            PizzaStoreArt.sauceOptions();
+            System.out.print("Your Choice: ");
+            String input = MainApplication.userInput.nextLine().trim();
+
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
                     case 1 -> {
-                        pizza.addPizzaTopping(ToppingName.ONIONS);
+                        pizza.addPizzaTopping(ToppingName.MARINARA);
+                        return;
                     }
                     case 2 -> {
-                        pizza.addPizzaTopping(ToppingName.MUSHROOMS);
+                        pizza.addPizzaTopping(ToppingName.ALFREDO);
+                        return;
                     }
                     case 3 -> {
-                        pizza.addPizzaTopping(ToppingName.BELLPEPPERS);
+                        pizza.addPizzaTopping(ToppingName.PESTO);
+                        return;
                     }
                     case 4 -> {
-                        pizza.addPizzaTopping(ToppingName.OLIVES);
+                        pizza.addPizzaTopping(ToppingName.BBQ);
+                        return;
                     }
                     case 5 -> {
-                        pizza.addPizzaTopping(ToppingName.TOMATOES);
+                        pizza.addPizzaTopping(ToppingName.BUFFALO);
+                        return;
                     }
                     case 6 -> {
-                        pizza.addPizzaTopping(ToppingName.SPINACH);
-                    }
-                    case 7 -> {
-                        pizza.addPizzaTopping(ToppingName.BASIL);
-                    }
-                    case 8 -> {
-                        pizza.addPizzaTopping(ToppingName.PINEAPPLE);
-                    }
-                    case 9 -> {
-                        pizza.addPizzaTopping(ToppingName.ANCHOVIES);
+                        pizza.addPizzaTopping(ToppingName.OLIVEOIL);
+                        return;
                     }
                     case 0 -> {
                         System.out.println("Moving On..");

@@ -89,7 +89,7 @@ public class PizzaStoreArt {
                 4) Bacon
                 5) Chicken
                 6) Meatball
-                0) No Thank You, Skip...
+                0) All Done Here, Next...
                 """;
         System.out.println(prompt);
     }
@@ -101,7 +101,7 @@ public class PizzaStoreArt {
                 3) Ricotta
                 4) Goat Cheese
                 5) Feta
-                0) No Thank You, Skip...
+                0) All Done Here, Next...
                 """;
         System.out.println(prompt);
     }
@@ -117,7 +117,7 @@ public class PizzaStoreArt {
                 7) Basil
                 8) Pineapple
                 9) Anchovies
-                0) No Thank You, Skip...
+                0) All Done Here, Next...
                 """;
         System.out.println(prompt);
     }
@@ -130,7 +130,7 @@ public class PizzaStoreArt {
                 4) BBQ
                 5) Buffalo
                 6) Olive Oil
-                0) No Thank You, Skip...
+                0) All Done Here, Next...
                 """;
         System.out.println(prompt);
     }
