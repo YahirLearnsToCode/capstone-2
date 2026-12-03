@@ -63,9 +63,9 @@ public class PizzaStoreArt {
 
     public static void pizzaSizeOptions() {
         String prompt = """
-                1) Small
-                2) Medium
-                3) Large
+                1) Small  ~ $8.50
+                2) Medium ~ $12.00
+                3) Large  ~ $16.50
                 """;
         System.out.print(prompt);
     }

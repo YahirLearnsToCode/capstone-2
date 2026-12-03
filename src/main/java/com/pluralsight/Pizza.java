@@ -27,15 +27,15 @@ public class Pizza extends OrderItem {
     // Adding topping to pizza order
     public void addPizzaTopping(ToppingName topping) {
         if (!pizzaToppings.contains(topping)) {
-            System.out.println(topping.name() + " Added To Pizza");
+            System.out.println(topping.getName() + " Added To Pizza");
             pizzaToppings.add(topping);
 
         } else if (pizzaToppings.contains(topping) && !extraToppings.contains(topping)) {
-            System.out.println("Adding Extra " + topping.name());
+            System.out.println("Adding Extra " + topping.getName());
             extraToppings.add(topping);
 
         } else {
-            System.out.println("This Pizza Already Has Extra " + topping.name());
+            System.out.println("This Pizza Already Has Extra " + topping.getName());
         }
     }
 
@@ -44,17 +44,30 @@ public class Pizza extends OrderItem {
 
         int count = 1;
         for (ToppingName topping : toppingOptions) {
+            String optionNumber = count + ") ";
+            String toppingName;
+            BigDecimal price = null;
+
             if (!pizzaToppings.contains(topping)) {
-                System.out.println(count + ") " + topping.getName());
-                count++;
+                toppingName = topping.getName();
+                price = getToppingPrice(topping);
 
             } else if (pizzaToppings.contains(topping) && !extraToppings.contains(topping)) {
-                System.out.println(count + ") " + topping.getName() + " (add extra)");
-                count++;
+                toppingName = topping.getName() + " (add extra)";
+                price = getExtraToppingPrice(topping);
+
             } else {
-                System.out.println(count + ") " + topping.getName() + " (extra limit reached)");
-                count++;
+                toppingName = topping.getName() + " (extra limit reached)";
             }
+
+            if (price == null) {
+                System.out.println(optionNumber + toppingName);
+            } else {
+                String dashes = "-".repeat(30 - toppingName.length());
+                System.out.println(optionNumber + toppingName + " " + dashes + " +$" + price);
+                //System.out.printf("%s %s %s +$%.2f %n", optionNumber, toppingName, dashes, price);
+            }
+            count++;
         }
         System.out.println("0) All Done Here, Next...");
     }
