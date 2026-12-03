@@ -27,24 +27,23 @@ public class Pizza extends OrderItem {
     // Adding topping to pizza order
     public void addPizzaTopping(ToppingName topping) {
         if (!pizzaToppings.contains(topping)) {
-            System.out.println(topping.getName() + " Added To Pizza");
+            System.out.println(PizzaStoreArt.blue(topping.getName() + " Added To Pizza\n"));
             pizzaToppings.add(topping);
 
         } else if (pizzaToppings.contains(topping) && !extraToppings.contains(topping)) {
-            System.out.println("Adding Extra " + topping.getName());
+            System.out.println(PizzaStoreArt.blue("Adding Extra " + topping.getName() + "\n"));
             extraToppings.add(topping);
 
         } else {
-            System.out.println("This Pizza Already Has Extra " + topping.getName());
+            System.out.println(PizzaStoreArt.orange("This Pizza Already Has Extra " + topping.getName() + "\n"));
         }
     }
 
     // Print out appropriate topping options list and modify the options list based on topping availability.
     public void printToppingOptions(ArrayList<ToppingName> toppingOptions) {
-
         int count = 1;
         for (ToppingName topping : toppingOptions) {
-            String optionNumber = count + ") ";
+            String optionNumber = PizzaStoreArt.bold(count + ") ");
             String toppingName;
             BigDecimal price = null;
 
@@ -65,7 +64,6 @@ public class Pizza extends OrderItem {
             } else {
                 String dashes = "-".repeat(30 - toppingName.length());
                 System.out.println(optionNumber + toppingName + " " + dashes + " +$" + price);
-                //System.out.printf("%s %s %s +$%.2f %n", optionNumber, toppingName, dashes, price);
             }
             count++;
         }

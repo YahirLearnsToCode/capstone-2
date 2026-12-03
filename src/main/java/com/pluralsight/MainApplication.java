@@ -18,7 +18,7 @@ public class MainApplication {
     }
 
     public static void promptUserChoice() {
-        System.out.print("Your Choice: ");
+        System.out.print(PizzaStoreArt.bold("Your Choice: "));
         String input = userInput.nextLine().trim();
 
         try {
@@ -26,19 +26,19 @@ public class MainApplication {
             switch (choice) {
                 case 1 -> Order.displayOrderScreen();
                 case 0 -> exitWithMessage();
-                default -> System.out.println("Enter a Valid Choice ( 1 or 0 )");
+                default -> System.out.println(PizzaStoreArt.orange("Enter a Valid Choice ( 1 or 0 )"));
             }
 
         } catch (NumberFormatException e) {
-            System.out.println("\"" + input + "\"" + " Is Not a Valid Choice");
+            System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
         }
     }
 
     private static void exitWithMessage() {
-        System.out.println("""
+        System.out.println(PizzaStoreArt.bold("""
                 Thanks for stopping by! :)
                 Exiting...
-                """);
+                """));
         System.exit(0);
     }
 }

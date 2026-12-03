@@ -1,6 +1,28 @@
 package com.pluralsight;
 
 public class PizzaStoreArt {
+    // Color for text styles
+    private static final String RESET = "\u001B[0m";
+    private static final String BOLD = "\u001B[1m";
+    private static final String ORANGE = "\u001B[38;5;208m";
+    private static final String RED = "\u001B[38;5;88m";
+    private static final String BLUE = "\u001B[38;5;33m";
+
+    public static String blue(String text) {
+        return bold(BLUE + text + RESET);
+    }
+
+    public static String orange(String text) {
+        return bold(ORANGE + text + RESET);
+    }
+
+    public static String red(String text) {
+        return bold(RED + text + RESET);
+    }
+
+    public static String bold(String text) {
+        return BOLD + text + RESET;
+    }
     //region Homescreen Art Methods
     public static void homeScreenShopLogo() {
         String logo = """                                            
@@ -10,13 +32,13 @@ public class PizzaStoreArt {
                       ┛
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 """;
-        System.out.print(logo);
+        System.out.print(red(logo));
     }
 
     public static void homeScreenUserOptions() {
+        System.out.println(bold("What Can I Help You With?"));
         String options = """  
-                What Can I Help You With? :)
-                
+   
                 1) New Order
                 0) Exit - exit the application
                 """;
@@ -33,12 +55,12 @@ public class PizzaStoreArt {
                 ┗┛ ┛  ┗┻ ┗  ┛      ┛┗┗ ┗  ┛┗ ┗┻
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 """;
-        System.out.print(header);
+        System.out.print(red(header));
     }
 
     public static void orderMenuOptions() {
+        System.out.println(bold("What Can I Get For You? :)"));
         String options = """ 
-                What Can I Get For You? :)
                 
                 1) Add Pizza
                 2) Add Drink
@@ -58,7 +80,7 @@ public class PizzaStoreArt {
                  ┛              ┛
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 """;
-        System.out.print(header);
+        System.out.print(red(header));
     }
 
     public static void pizzaSizeOptions() {
@@ -79,6 +101,8 @@ public class PizzaStoreArt {
                 """;
         System.out.print(prompt);
     }
+
+
     //endregion ##### End of Pizza region ####
 
     //endregion
