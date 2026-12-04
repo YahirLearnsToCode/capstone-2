@@ -24,9 +24,9 @@ public class Order {
             int choice = Integer.parseInt(input);
             switch (choice) {
                 case 1 -> addPizzaItem();
-                case 2 -> Order.displayOrderScreen();
-                case 3 -> Order.displayOrderScreen();
-                case 4 -> Order.displayOrderScreen();
+                case 2 -> System.out.println("addDrinkItem();");
+                case 3 -> addGarlicKnotsItem();
+                case 4 -> System.out.println("CheckOut");
                 case 0 -> {
                     return cancelOrder();
                 }
@@ -39,6 +39,7 @@ public class Order {
         return true;
     }
 
+    //Adds a pizza to the orderItems list after customizing it.
     public static void addPizzaItem() {
         PizzaStoreArt.addPizzaItemHeader();
         System.out.println(PizzaStoreArt.bold("It's Pizza Time !"));
@@ -70,7 +71,6 @@ public class Order {
 
     }
 
-    //TODO: Add Custom Topping Options Depending on if the user has selected it or not
     //Prompting user for size
     public static Size promptPizzaSize() {
         while (true) {
@@ -129,7 +129,8 @@ public class Order {
                         System.out.println(PizzaStoreArt.bold("Cauliflower.Trying To Cut Down On Those Carbs I See..\n"));
                         return CrustType.CAULIFLOWER;
                     }
-                    default -> System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
                 }
             } catch (NumberFormatException e) {
                 System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
@@ -193,7 +194,8 @@ public class Order {
                         System.out.println(PizzaStoreArt.bold("Moving On..\n"));
                         return;
                     }
-                    default -> System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
                 }
             } catch (NumberFormatException e) {
                 System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
@@ -227,7 +229,8 @@ public class Order {
                         System.out.println(PizzaStoreArt.bold("Moving On..\n"));
                         return;
                     }
-                    default -> System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
                 }
             } catch (NumberFormatException e) {
                 System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
@@ -269,7 +272,8 @@ public class Order {
                         System.out.println(PizzaStoreArt.bold("Moving On..\n"));
                         return;
                     }
-                    default -> System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
                 }
             } catch (NumberFormatException e) {
                 System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
@@ -323,7 +327,8 @@ public class Order {
                         System.out.println(PizzaStoreArt.bold("Moving On..\n"));
                         return;
                     }
-                    default -> System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
                 }
             } catch (NumberFormatException e) {
                 System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
@@ -351,7 +356,8 @@ public class Order {
                         System.out.println(PizzaStoreArt.bold("Moving On..\n"));
                         return;
                     }
-                    default -> System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
                 }
             } catch (NumberFormatException e) {
                 System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
@@ -399,5 +405,32 @@ public class Order {
         orderItems.add(orderItem);
         System.out.println(PizzaStoreArt.blue("Your " + orderItem.getName() + " Has Been Added To Your Cart"));
         System.out.println(PizzaStoreArt.bold("Go To Checkout To View All Of Your Pending Orders"));
+    }
+
+    //Adds Garlicknots to cart (orderItems List)
+    public static boolean addGarlicKnotsItem() {
+        while (true) {
+            System.out.println(PizzaStoreArt.bold("Would You Like Some Garlic Knots For +$1.50? Y/N "));
+            System.out.print(PizzaStoreArt.bold("Your Choice: "));
+            String input = MainApplication.userInput.nextLine().trim();
+
+            if (input.isEmpty()) {
+                System.out.println(PizzaStoreArt.red("Choice Cannot Be Blank\n"));
+                continue;
+            }
+
+            switch (input.toUpperCase()) {
+                case "Y" -> {
+                    System.out.println(PizzaStoreArt.bold("You Can Never Go Wrong With Garlic Knots\n"));
+                    addItemToCart(new GarlicKnots());
+                    return true;
+                }
+                case "N" -> {
+                    System.out.println(PizzaStoreArt.bold("No Problem, No Garlic Knots Added...\n"));
+                    return false;
+                }
+                default -> System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+            }
+        }
     }
 }
