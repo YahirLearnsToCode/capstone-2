@@ -24,7 +24,7 @@ public class Order {
             int choice = Integer.parseInt(input);
             switch (choice) {
                 case 1 -> addPizzaItem();
-                case 2 -> System.out.println("addDrinkItem();");
+                case 2 -> addDrinkItem();
                 case 3 -> addGarlicKnotsItem();
                 case 4 -> System.out.println("CheckOut");
                 case 0 -> {
@@ -410,6 +410,7 @@ public class Order {
     //Adds Garlicknots to cart (orderItems List)
     public static boolean addGarlicKnotsItem() {
         while (true) {
+            PizzaStoreArt.garlicKnotsHeader();
             System.out.println(PizzaStoreArt.bold("Would You Like Some Garlic Knots For +$1.50? Y/N "));
             System.out.print(PizzaStoreArt.bold("Your Choice: "));
             String input = MainApplication.userInput.nextLine().trim();
@@ -433,4 +434,95 @@ public class Order {
             }
         }
     }
+
+    public static void addDrinkItem() {
+        PizzaStoreArt.drinkScreenHeader();
+
+        Size drinkSize = promptDrinkSize();
+        DrinkFlavor flavor = promptDrinkFlavor();
+
+        //Creating a pizza with their size, crust type, and stuffed crust choice
+        Drink drinkItem = new Drink(drinkSize, flavor);
+
+        addItemToCart(drinkItem);
+    }
+
+    private static DrinkFlavor promptDrinkFlavor() {
+        while (true) {
+            System.out.println(PizzaStoreArt.bold("Which Drink Would You Like?"));
+            PizzaStoreArt.drinkFlavorOptions();
+            System.out.print(PizzaStoreArt.bold("Your Choice: "));
+            String input = MainApplication.userInput.nextLine().trim();
+
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> {
+                        System.out.println(PizzaStoreArt.bold("Pepsi? Got it..\n"));
+                        return DrinkFlavor.PEPSI;
+                    }
+                    case 2 -> {
+                        System.out.println(PizzaStoreArt.bold("Coke? No Problem..\n"));
+                        return DrinkFlavor.COKE;
+                    }
+                    case 3 -> {
+                        System.out.println(PizzaStoreArt.bold("Ginger Ale Coming Right Up..\n"));
+                        return DrinkFlavor.GINGER_ALE;
+                    }
+                    case 4 -> {
+                        System.out.println(PizzaStoreArt.bold("Seltzer Water Is Good For The Soul..\n"));
+                        return DrinkFlavor.SELTZER_WATER;
+                    }
+                    case 5 -> {
+                        System.out.println(PizzaStoreArt.bold("Ice Cold Water Goes a Long Way..\n"));
+                        return DrinkFlavor.WATER;
+                    }
+                    case 6 -> {
+                        System.out.println(PizzaStoreArt.bold("Orange Fanta is The Best Fanta Flavor..\n"));
+                        return DrinkFlavor.ORANGE_FANTA;
+                    }
+                    case 7 -> {
+                        System.out.println(PizzaStoreArt.bold("The Sprite That Hits Just Right..\n"));
+                        return DrinkFlavor.SPRITE;
+                    }
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                }
+            } catch (NumberFormatException e) {
+                System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+            }
+        }
+    }
+
+    private static Size promptDrinkSize() {
+        while (true) {
+            System.out.println(PizzaStoreArt.bold("What Size Drink Would You like To Order?\n"));
+            PizzaStoreArt.drinkSizeOptions();
+            System.out.print(PizzaStoreArt.bold("Your Choice: "));
+            String input = MainApplication.userInput.nextLine().trim();
+
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> {
+                        System.out.println(PizzaStoreArt.bold("Canned Drink Coming Right Up...\n"));
+                        return Size.SMALL;
+                    }
+                    case 2 -> {
+                        System.out.println(PizzaStoreArt.bold("20oz Bottle Coming Right Up...\n"));
+                        return Size.MEDIUM;
+                    }
+                    case 3 -> {
+                        System.out.println(PizzaStoreArt.bold("2 Liter Bottle Coming Right Up...\n"));
+                        return Size.LARGE;
+                    }
+                    default -> System.out.println(PizzaStoreArt.orange("Enter a Valid Choice.\n"));
+                }
+            } catch (NumberFormatException e) {
+                System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+            }
+        }
+    }
+
+
 }

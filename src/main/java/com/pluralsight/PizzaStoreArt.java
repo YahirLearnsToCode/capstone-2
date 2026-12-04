@@ -23,6 +23,7 @@ public class PizzaStoreArt {
     public static String bold(String text) {
         return BOLD + text + RESET;
     }
+
     //region Homescreen Art Methods
     public static void homeScreenShopLogo() {
         String logo = """                                            
@@ -38,7 +39,7 @@ public class PizzaStoreArt {
     public static void homeScreenUserOptions() {
         System.out.println(bold("What Can I Help You With?"));
         String options = """  
-   
+                
                 1) New Order
                 0) Exit - exit the application
                 """;
@@ -101,9 +102,49 @@ public class PizzaStoreArt {
                 """;
         System.out.print(prompt);
     }
-
-
     //endregion ##### End of Pizza region ####
 
+    public static void drinkScreenHeader() {
+        String header = """
+                 ┓    •    ┓
+                ┏┫ ┏┓ ┓ ┏┓ ┃┏
+                ┗┻ ┛  ┗ ┛┗ ┛┗
+                ━━━━━━━━━━━━━
+                """;
+        System.out.print(red(header));
+    }
+
+    public static void drinkSizeOptions() {
+        String prompt = """
+                1) Small  ~ $2.00
+                2) Medium ~ $2.50
+                3) Large  ~ $3.00
+                """;
+        System.out.print(prompt);
+    }
+
+    public static void drinkFlavorOptions() {
+        String prompt = """
+                1) Pepsi
+                2) Coke
+                3) Ginger Ale
+                4) Seltzer Water
+                5) Water
+                6) Orange Fanta
+                7) Sprite
+                """;
+        System.out.print(prompt);
+    }
+
+    public static void garlicKnotsHeader() {
+        String header = """
+                     ┓ •       ┓
+            ┏┓ ┏┓ ┏┓ ┃ ┓ ┏     ┃┏ ┏┓ ┏┓ ╋ ┏
+            ┗┫ ┗┻ ┛  ┗ ┗ ┗     ┛┗ ┛┗ ┗┛ ┗ ┛
+             ┛
+            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            """;
+        System.out.print(red(header));
+    }
     //endregion
 }
