@@ -48,7 +48,6 @@ public class Order {
         return true;
     }
 
-    //Adds a pizza to the orderItems list after customizing it.
     public static void addPizzaItem() {
         PizzaStoreArt.addPizzaItemHeader();
         System.out.println(PizzaStoreArt.bold("It's Pizza Time !"));
@@ -80,7 +79,6 @@ public class Order {
 
     }
 
-    //Prompting user for size
     public static Size promptPizzaSize() {
         while (true) {
             System.out.println(PizzaStoreArt.bold("What Size Pizza Would You like To Order?\n"));
@@ -111,7 +109,6 @@ public class Order {
         }
     }
 
-    //Prompting user for crust type
     public static CrustType promptCrustType() {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Which Pizza Crust Would You Like?"));
@@ -147,7 +144,6 @@ public class Order {
         }
     }
 
-    //Prompting user for stuffed crust option
     public static boolean promptStuffedCrust() {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Would You Like Stuffed Crust? Y/N"));
@@ -173,7 +169,6 @@ public class Order {
         }
     }
 
-    //Prompting user for meat toppings
     public static void promptMeatTopping(Pizza pizza) {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Would You Like Any Meat Toppings?\n"));
@@ -212,7 +207,6 @@ public class Order {
         }
     }
 
-    //Prompting user for cheese toppings
     public static void promptCheeseTopping(Pizza pizza) {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Would You Like Any Cheese Toppings?\n"));
@@ -247,7 +241,6 @@ public class Order {
         }
     }
 
-    //Prompting user for regular toppings
     public static void promptRegularTopping(Pizza pizza) {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Choose Your Regular Toppings:\n"));
@@ -290,7 +283,7 @@ public class Order {
         }
     }
 
-    //Prompting user for pizza sauce. returning after adding 1 sauce because a pizza only has one sauce base
+    //returns after adding 1 sauce because a pizza only has one sauce base
     public static void promptSauce(Pizza pizza) {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Choose Your Sauce:\n"));
@@ -345,7 +338,6 @@ public class Order {
         }
     }
 
-    //Prompting user for sides on their pizza order.
     public static void promptSide(Pizza pizza) {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Do You Want Any Sides? - (psst they're free)\n"));
@@ -374,7 +366,6 @@ public class Order {
         }
     }
 
-    //Cancels the order if user chooses to
     public static boolean cancelOrder() {
         if (cancelOrderConfirmation()) {
             orderItems.clear();
@@ -385,7 +376,6 @@ public class Order {
         return true;
     }
 
-    //Asks for confirmation to cancel the order
     public static boolean cancelOrderConfirmation() {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Are You Sure You Want to Cancel Your Order? Y/N"));
@@ -409,14 +399,12 @@ public class Order {
         }
     }
 
-    //Adds orderItem to orderItems ArrayList
     public static void addItemToCart(OrderItem orderItem) {
         orderItems.add(orderItem);
         System.out.println(PizzaStoreArt.blue("Your " + orderItem.getName() + " Has Been Added To Your Cart"));
         System.out.println(PizzaStoreArt.bold("Go To Checkout To View All Of Your Pending Orders"));
     }
 
-    //Adds Garlicknots to cart (orderItems List)
     public static boolean addGarlicKnotsItem() {
         while (true) {
             PizzaStoreArt.garlicKnotsHeader();
@@ -533,7 +521,6 @@ public class Order {
         }
     }
 
-    //Shows order summary and lets the user checkout their order
     public static boolean checkout() {
         PizzaStoreArt.checkoutHeader();
 
@@ -562,7 +549,6 @@ public class Order {
         return false;
     }
 
-    //confirms if user wants to check out their order
     public static boolean checkoutConfirmation() {
         while (true) {
             System.out.println(PizzaStoreArt.bold("Are You Ready To Place Your Order? Y/N"));
@@ -587,7 +573,6 @@ public class Order {
         }
     }
 
-    //Saving order to receipt file
     private static void saveReceipt() {
         LocalDateTime currentDateTime = LocalDateTime.now();
         String fileName = currentDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";

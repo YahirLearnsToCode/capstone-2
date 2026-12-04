@@ -16,7 +16,6 @@ public class Pizza extends OrderItem {
     private final ArrayList<ToppingName> pizzaToppings = new ArrayList<>();
     private final ArrayList<ToppingName> extraToppings = new ArrayList<>();
 
-    // Adding topping to pizza order
     public void addPizzaTopping(ToppingName topping) {
         if (!pizzaToppings.contains(topping)) {
             System.out.println(PizzaStoreArt.blue(topping.getName() + " Added To Pizza\n"));
@@ -62,7 +61,6 @@ public class Pizza extends OrderItem {
         System.out.println("0) All Done Here, Next...");
     }
 
-    //Getting base price based on the size of the pizza
     public BigDecimal getBasePrice() {
         return switch (getSize()) {
             case SMALL -> new BigDecimal("8.50");
@@ -71,7 +69,6 @@ public class Pizza extends OrderItem {
         };
     }
 
-    //Getting base price for cheese and meat. if it's neither than its free
     public BigDecimal getToppingPrice(ToppingName topping) {
         if (topping.getType() == ToppingType.MEAT) {
             return switch (getSize()) {
@@ -89,7 +86,6 @@ public class Pizza extends OrderItem {
         return BigDecimal.ZERO;
     }
 
-    //Getting extra topping price for cheese and meat, again, if neither than it's free
     public BigDecimal getExtraToppingPrice(ToppingName topping) {
         if (topping.getType() == ToppingType.MEAT) {
             return switch (getSize()) {
@@ -107,7 +103,6 @@ public class Pizza extends OrderItem {
         return BigDecimal.ZERO;
     }
 
-    //Getting total price of the pizza.
     @Override
     public BigDecimal getPrice() {
         BigDecimal totalPrice = getBasePrice();
@@ -123,7 +118,6 @@ public class Pizza extends OrderItem {
         return totalPrice;
     }
 
-    //printing an order summary/breakdown of a pizza
     @Override
     public void printSummary() {
         System.out.println(PizzaStoreArt.bold("Pizza") + " ~ $" + getPrice());
