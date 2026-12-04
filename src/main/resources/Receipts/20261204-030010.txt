@@ -1,0 +1,40 @@
+              ┓
+┏ ┏┓ ┓┏     ┏ ┣┓ ┏┓ ┏┓ ┏ ┏┓
+┛ ┗┻ ┗┫     ┗ ┛┗ ┗  ┗  ┛ ┗
+      ┛
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pizza ~ $18.50
+  Size: MEDIUM
+  Crust: THICK
+  Stuffed Crust
+  Toppings:
+    Pepperoni
+      - Extra Pepperoni
+    Sausage
+    Mozarella
+    Onions
+    Mushrooms
+    Marinara
+
+Drink ~ $2.50
+  Flavor: Ginger Ale
+  Size: MEDIUM
+
+Pizza ~ $13.50
+  Size: SMALL
+  Crust: REGULAR
+  Toppings:
+    Pepperoni
+      - Extra Pepperoni
+    Sausage
+    Ham
+    Goat Cheese
+    Feta
+    Marinara
+    Red Pepper
+    Parmesan
+
+Garlic Knots ~ $1.50
+
+Order Total: $36.00

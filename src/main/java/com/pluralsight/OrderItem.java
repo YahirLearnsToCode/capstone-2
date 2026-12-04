@@ -24,4 +24,9 @@ public abstract class OrderItem {
     public String getName() {
         return this.name;
     }
+
+    public abstract void printSummary();
+
+    // returns a String of an order summary without total price so I can easily write to file
+    public abstract String getReceiptString();
 }

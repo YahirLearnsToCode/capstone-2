@@ -11,7 +11,7 @@ public class MainApplication {
 
     public static void displayHomeScreen() {
         while (true) {
-            PizzaStoreArt.homeScreenShopLogo();
+            System.out.println(PizzaStoreArt.red(PizzaStoreArt.homeScreenShopLogo()));
             PizzaStoreArt.homeScreenUserOptions();
             promptUserChoice();
         }

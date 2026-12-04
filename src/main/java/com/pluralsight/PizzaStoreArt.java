@@ -25,7 +25,7 @@ public class PizzaStoreArt {
     }
 
     //region Homescreen Art Methods
-    public static void homeScreenShopLogo() {
+    public static String homeScreenShopLogo() {
         String logo = """                                            
                               ┓
                 ┏ ┏┓ ┓┏     ┏ ┣┓ ┏┓ ┏┓ ┏ ┏┓
@@ -33,7 +33,7 @@ public class PizzaStoreArt {
                       ┛
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 """;
-        System.out.print(red(logo));
+        return logo;
     }
 
     public static void homeScreenUserOptions() {
@@ -143,6 +143,16 @@ public class PizzaStoreArt {
             ┗┫ ┗┻ ┛  ┗ ┗ ┗     ┛┗ ┛┗ ┗┛ ┗ ┛
              ┛
             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            """;
+        System.out.print(red(header));
+    }
+
+    public static void checkoutHeader() {
+        String header = """
+              ┓       ┓                         ┓
+            ┏ ┣┓ ┏┓ ┏ ┃┏     ┏┓ ┓┏ ╋     ┏┓ ┏┓ ┏┫ ┏┓ ┏┓
+            ┗ ┛┗ ┗  ┗ ┛┗     ┗┛ ┗┻ ┗     ┗┛ ┛  ┗┻ ┗  ┛
+            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
             """;
         System.out.print(red(header));
     }

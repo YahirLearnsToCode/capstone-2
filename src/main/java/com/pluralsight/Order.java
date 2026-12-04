@@ -1,9 +1,16 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Order {
+
     private static final ArrayList<OrderItem> orderItems = new ArrayList<>();
 
     public static void displayOrderScreen() {
@@ -26,7 +33,9 @@ public class Order {
                 case 1 -> addPizzaItem();
                 case 2 -> addDrinkItem();
                 case 3 -> addGarlicKnotsItem();
-                case 4 -> System.out.println("CheckOut");
+                case 4 -> {
+                    return checkout();
+                }
                 case 0 -> {
                     return cancelOrder();
                 }
@@ -524,5 +533,81 @@ public class Order {
         }
     }
 
+    //Shows order summary and lets the user checkout their order
+    public static boolean checkout() {
+        PizzaStoreArt.checkoutHeader();
 
+        if (orderItems.isEmpty()) {
+            System.out.println(PizzaStoreArt.orange("WOW! That's a Whole Lot Of Empty. Add Something First!\n"));
+            return true;
+        }
+
+        BigDecimal total = BigDecimal.ZERO;
+        for (OrderItem item : orderItems) {
+            item.printSummary();
+            System.out.println();
+            total = total.add(item.getPrice());
+        }
+        System.out.println(PizzaStoreArt.bold("Order Total: $" + total + "\n"));
+
+        if (checkoutConfirmation()) {
+            System.out.println(PizzaStoreArt.blue("Your Order Has Been Placed. Thank You Very Much :)\n"));
+            saveReceipt();
+            orderItems.clear();
+            return false;
+        }
+        orderItems.clear();
+        System.out.print(PizzaStoreArt.blue("Order Deleted...\n"));
+        System.out.println(PizzaStoreArt.bold("Returning To Home Screen...\n"));
+        return false;
+    }
+
+    //confirms if user wants to check out their order
+    public static boolean checkoutConfirmation() {
+        while (true) {
+            System.out.println(PizzaStoreArt.bold("Are You Ready To Place Your Order? Y/N"));
+            System.out.println(PizzaStoreArt.orange("WARNING! Selecting" + "\" " + "N" + " \"" + "Will Delete Your Order"));
+            System.out.print(PizzaStoreArt.bold("Your Choice: "));
+            String input = MainApplication.userInput.nextLine().trim();
+
+            if (input.isEmpty()) {
+                System.out.println(PizzaStoreArt.orange("Choice Cannot Be Blank"));
+                continue;
+            }
+
+            switch (input.toUpperCase()) {
+                case "Y" -> {
+                    return true;
+                }
+                case "N" -> {
+                    return false;
+                }
+                default -> System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice"));
+            }
+        }
+    }
+
+    //Saving order to receipt file
+    private static void saveReceipt() {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        String fileName = currentDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";
+
+        try (BufferedWriter buffWriter = new BufferedWriter(new FileWriter("src/main/resources/Receipts/" + fileName))) {
+            BigDecimal total = BigDecimal.ZERO;
+
+            buffWriter.write(PizzaStoreArt.homeScreenShopLogo() + "\n");
+
+            for (OrderItem item : orderItems) {
+                buffWriter.write(item.getReceiptString());
+                buffWriter.write("\n");
+                total = total.add(item.getPrice());
+            }
+
+            buffWriter.write("Order Total: $" + total + "\n");
+            System.out.println(PizzaStoreArt.blue("Your Receipt Is Saved: " + fileName));
+
+        } catch (IOException e) {
+            System.out.println(PizzaStoreArt.red("Could Not Save Receipt"));
+        }
+    }
 }

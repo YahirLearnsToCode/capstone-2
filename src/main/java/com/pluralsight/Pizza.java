@@ -6,19 +6,11 @@ import java.util.ArrayList;
 public class Pizza extends OrderItem {
     private final CrustType crustType;
     private final boolean hasStuffedCrust;
-    private boolean hasMeat;
-    private boolean hasCheese;
-    private boolean hasRegularTopping;
-    private boolean hasSauce;
 
     public Pizza(String name, Size size, CrustType crustType, boolean hasStuffedCrust) {
         super(name, size);
         this.crustType = crustType;
         this.hasStuffedCrust = hasStuffedCrust;
-        this.hasMeat = false;
-        this.hasCheese = false;
-        this.hasRegularTopping = false;
-        this.hasSauce = false;
     }
 
     private final ArrayList<ToppingName> pizzaToppings = new ArrayList<>();
@@ -129,5 +121,51 @@ public class Pizza extends OrderItem {
         }
 
         return totalPrice;
+    }
+
+    //printing an order summary/breakdown of a pizza
+    @Override
+    public void printSummary() {
+        System.out.println(PizzaStoreArt.bold("Pizza") + " ~ $" + getPrice());
+        System.out.println("  " + PizzaStoreArt.bold("Size:") + " " + getSize());
+        System.out.println("  " + PizzaStoreArt.bold("Crust:") + " " + crustType);
+
+        if (hasStuffedCrust) {
+            System.out.println("  " + PizzaStoreArt.bold("Stuffed Crust"));
+        }
+
+        if (!pizzaToppings.isEmpty()) {
+            System.out.println("  " + PizzaStoreArt.bold("Toppings:"));
+        }
+
+        for (ToppingName topping : pizzaToppings) {
+            System.out.println("    " + topping.getName());
+            if (extraToppings.contains(topping)) {
+                System.out.println("      - Extra " + topping.getName());
+            }
+        }
+    }
+
+    @Override
+    public String getReceiptString() {
+        String pizzaSummary = "Pizza ~ $" + getPrice() + "\n";
+        pizzaSummary += "  Size: " + getSize() + "\n";
+        pizzaSummary += "  Crust: " + crustType + "\n";
+
+        if (hasStuffedCrust) {
+            pizzaSummary += "  Stuffed Crust\n";
+        }
+
+        if (!pizzaToppings.isEmpty()) {
+            pizzaSummary += "  Toppings:\n";
+        }
+
+        for (ToppingName topping : pizzaToppings) {
+            pizzaSummary += "    " + topping.getName() + "\n";
+            if (extraToppings.contains(topping)) {
+                pizzaSummary += "      - Extra " + topping.getName() + "\n";
+            }
+        }
+        return pizzaSummary;
     }
 }
