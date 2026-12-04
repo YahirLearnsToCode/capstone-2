@@ -75,7 +75,9 @@ public class Order {
         promptSide(pizzaItem);
 
         //Adding Pizza to OrderItems List
-        addItemToCart(pizzaItem);
+        if (confirmPizza(pizzaItem)) {
+            addItemToCart(pizzaItem);
+        }
 
     }
 
@@ -593,6 +595,38 @@ public class Order {
 
         } catch (IOException e) {
             System.out.println(PizzaStoreArt.red("Could Not Save Receipt"));
+        }
+    }
+
+    private static boolean confirmPizza(Pizza pizzaItem) {
+        System.out.println(PizzaStoreArt.bold("Pizza Summary:\n"));
+        pizzaItem.printSummary();
+        System.out.println();
+
+        while (true) {
+            System.out.println(PizzaStoreArt.bold("Is Everything To Your Liking?"));
+            System.out.println(""" 
+                    1) Get To Cookin Good Lookin
+                    2) Throw Out This Pizza""");
+            System.out.print(PizzaStoreArt.bold("Your Choice: "));
+            String input = MainApplication.userInput.nextLine().trim();
+
+            try {
+                int choice = Integer.parseInt(input);
+                switch (choice) {
+                    case 1 -> {
+                        return true;
+                    }
+                    case 2 -> {
+                        System.out.println(PizzaStoreArt.blue("Pizza Thrown Out...\n"));
+                        return false;
+                    }
+                    default ->
+                            System.out.println(PizzaStoreArt.orange("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+                }
+            } catch (NumberFormatException e) {
+                System.out.println(PizzaStoreArt.red("\"" + input + "\"" + " Is Not a Valid Choice\n"));
+            }
         }
     }
 }
