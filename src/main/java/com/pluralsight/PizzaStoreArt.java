@@ -41,7 +41,7 @@ public class PizzaStoreArt {
         String options = """  
                 
                 1) New Order
-                0) Exit - exit the application
+                0) Exit
                 """;
         System.out.print(options);
     }
